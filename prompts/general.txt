@@ -1,0 +1,38 @@
+請讀取並遵守：
+
+- AGENTS.md
+- docs/PLAN.md
+- docs/STATUS.md
+- docs/LEARNING_LOG.md
+
+我要繼續目前尚未完成的工作。
+
+我今天可投入的時間大約是：
+[填寫：30 分鐘 / 1 小時 / 2.5 小時 / 整天]
+
+請先：
+
+1. 檢查目前 Repository 狀態。
+2. 閱讀 docs/STATUS.md 和 docs/LEARNING_LOG.md。
+3. 判斷今天適合完成的最小目標。
+4. 列出這次會學到的核心知識。
+5. 判斷是否需要先通過 Knowledge Gate。
+
+如果需要新的核心知識，請先用 Traditional Chinese 提供 Learning Brief。
+如果只是例行實作、測試或修正，請簡短說明後直接執行。
+
+執行時：
+
+- 只處理目前 Phase。
+- 不要自動開始下一個 Phase。
+- 不需要我批准每一個小步驟。
+- 核心程式碼請邊實作邊解釋。
+- 不要捏造測試或 benchmark 結果。
+- 遇到重大設計取捨時再停下來詢問。
+
+完成後：
+
+1. 執行相關測試。
+2. 更新 docs/STATUS.md。
+3. 更新 docs/LEARNING_LOG.md。
+4. 回報完成內容、修改檔案、測試結果及下一步。
