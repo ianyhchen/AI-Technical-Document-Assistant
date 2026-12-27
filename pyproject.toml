@@ -6,6 +6,9 @@ dependencies = [
     "fastapi",
     "httpx",
     "pydantic>=2",
+    "pymupdf",
+    "python-multipart",
+    "qdrant-client",
     "uvicorn",
 ]
 

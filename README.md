@@ -68,10 +68,37 @@ curl --fail-with-body http://127.0.0.1:8000/chat \
 
 `GET /health` 回傳 `{"status":"ok"}`，表示 FastAPI 正在執行。`POST /chat` 等 Ollama 完成生成後回傳 `{"answer":"..."}`。輸入不合法回傳 `422`，服務或模型無法使用回傳 `503`，上游等待逾時回傳 `504`，上游回覆無法使用回傳 `502`。連線逾時為 3 秒，讀取逾時預設為 120 秒，每筆聊天請求送出一次。
 
+## 匯入與搜尋文件
+
+保持 Ollama 執行，在專案根目錄下載 Embedding 模型並啟動 Qdrant。Phase 1 建立的 `.env` 可以繼續使用，後端會對新增欄位採用 `.env.example` 的預設值。
+
+```sh
+ollama pull qwen3-embedding:0.6b
+docker compose up -d qdrant
+curl -fsS http://127.0.0.1:6333/
+```
+
+用上面的 Uvicorn 指令啟動後端，再開另一個終端機上傳 [Phase 2 範例](datasets/phase2) 並搜尋。
+
+```sh
+curl --fail-with-body http://127.0.0.1:8000/documents \
+  -F 'file=@datasets/phase2/deployment.md'
+
+curl --fail-with-body http://127.0.0.1:8000/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"如何確認服務已經準備好？","limit":3}'
+```
+
+- `POST /documents` 回傳文件 ID、檔名與 chunk 數量。支援 UTF-8 Markdown、TXT 及可擷取文字的 PDF，每次一份檔案，最多 10 MiB 或 500 個 chunk。相同檔名與內容重傳會更新相同的 points，內容變更視為另一份文件版本。
+- `POST /search` 依 cosine 分數回傳原文、chunk ID、文件 ID、檔名、頁碼、章節和可顯示的引用。Markdown 保留 ATX 標題，PDF 保留頁碼。
+- 上游錯誤沿用 `502`、`503` 和 `504`。不支援的檔案格式回傳 `415`，空白或無法擷取的檔案回傳 `422`，超過大小或 chunk 上限回傳 `413`。
+
+索引以 `QDRANT_COLLECTION_PREFIX` 和 Embedding 模型名稱識別。更換 Embedding 模型後，請用該模型重新匯入文件。若同名模型的內容版本改變，可以改用新的 collection prefix 後重建索引。Qdrant 的資料保存在 Compose 的具名 volume。
+
 ## 執行測試
 
 ```sh
 uv run --locked python -m pytest
 ```
 
-pytest 使用假 Provider 與模擬的 Ollama HTTP 傳輸，可在本機 Ollama 未啟動時執行。
+pytest 使用假 Provider、模擬的 Ollama HTTP 傳輸和 Qdrant 記憶體模式，可在本機服務未啟動時執行。

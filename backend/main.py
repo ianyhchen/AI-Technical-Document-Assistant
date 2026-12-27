@@ -5,16 +5,23 @@ from math import isfinite
 from typing import Annotated
 
 import httpx
-from fastapi import Depends, FastAPI, HTTPException, Request
-from pydantic import BaseModel, StringConstraints
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field, StringConstraints
+from qdrant_client import AsyncQdrantClient
 
-from backend.ollama import OllamaProvider
+from backend.documents import InvalidDocument, TooManyChunks, UnsupportedDocument
+from backend.ollama import DEFAULT_EMBEDDING_MODEL, OllamaEmbedder, OllamaProvider
 from backend.provider import (
     LLMProvider,
     ProviderResponseError,
     ProviderTimeout,
     ProviderUnavailable,
 )
+from backend.qdrant_store import QdrantStore, SearchHit
+from backend.retrieval import DocumentSearch, IndexedDocument
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 
 @asynccontextmanager
@@ -32,7 +39,25 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.provider = OllamaProvider(
             client, model=os.getenv("OLLAMA_MODEL", "qwen2.5:0.5b")
         )
-        yield
+        embedding_model = os.getenv("OLLAMA_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+        qdrant = AsyncQdrantClient(
+            url=os.getenv("QDRANT_URL", "http://localhost:6333"),
+            timeout=10,
+            check_compatibility=False,
+            trust_env=False,
+        )
+        try:
+            app.state.document_search = DocumentSearch(
+                OllamaEmbedder(client, embedding_model),
+                QdrantStore(
+                    qdrant,
+                    embedding_model,
+                    prefix=os.getenv("QDRANT_COLLECTION_PREFIX", "technical_docs"),
+                ),
+            )
+            yield
+        finally:
+            await qdrant.close()
 
 
 app = FastAPI(title="Technical AI Assistant", lifespan=lifespan)
@@ -46,8 +71,30 @@ class ChatResponse(BaseModel):
     answer: str
 
 
+class SearchRequest(BaseModel):
+    query: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+    limit: Annotated[int, Field(ge=1, le=50)] = 5
+
+
 def get_provider(request: Request) -> LLMProvider:
     return request.app.state.provider
+
+
+def get_document_search(request: Request) -> DocumentSearch:
+    return request.app.state.document_search
+
+
+@app.exception_handler(ProviderTimeout)
+@app.exception_handler(ProviderUnavailable)
+@app.exception_handler(ProviderResponseError)
+async def provider_error(_: Request, exc: Exception) -> JSONResponse:
+    if isinstance(exc, ProviderTimeout):
+        status_code = 504
+    elif isinstance(exc, ProviderUnavailable):
+        status_code = 503
+    else:
+        status_code = 502
+    return JSONResponse(status_code=status_code, content={"detail": str(exc)})
 
 
 @app.get("/health")
@@ -59,12 +106,32 @@ async def health() -> dict[str, str]:
 async def chat(
     request: ChatRequest, provider: Annotated[LLMProvider, Depends(get_provider)]
 ) -> ChatResponse:
+    return ChatResponse(answer=await provider.chat(request.message))
+
+
+@app.post("/documents")
+async def index_document(
+    file: Annotated[UploadFile, File()],
+    document_search: Annotated[DocumentSearch, Depends(get_document_search)],
+) -> IndexedDocument:
+    filename = (file.filename or "").replace("\\", "/").rsplit("/", 1)[-1].strip()
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Upload a document no larger than 10 MiB.")
+
     try:
-        answer = await provider.chat(request.message)
-    except ProviderTimeout as exc:
-        raise HTTPException(status_code=504, detail=str(exc)) from exc
-    except ProviderUnavailable as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except ProviderResponseError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
-    return ChatResponse(answer=answer)
+        return await document_search.index_document(filename, data)
+    except UnsupportedDocument as exc:
+        raise HTTPException(status_code=415, detail=str(exc)) from exc
+    except TooManyChunks as exc:
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
+    except InvalidDocument as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/search")
+async def search_documents(
+    request: SearchRequest,
+    document_search: Annotated[DocumentSearch, Depends(get_document_search)],
+) -> list[SearchHit]:
+    return await document_search.search(request.query, request.limit)

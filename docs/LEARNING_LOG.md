@@ -4,7 +4,8 @@
 
 - [x] LLM inference: Prefill, Decode, KV Cache（概念檢查）
 - [x] LLM Provider、FastAPI 和逾時處理（概念檢查）
-- [ ] Embedding and Chunking
+- [x] Embedding and Chunking（概念與實作）
+- [x] Dense Retrieval、Cosine Similarity 與 Qdrant（概念與實作）
 - [ ] Dense Retrieval and BM25
 - [ ] Hybrid Search and RRF
 - [ ] Cross-Encoder Reranking
@@ -39,6 +40,20 @@
 - **觸發推論**。用 `ollama run qwen2.5:0.5b` 直接進入模型互動模式，或向 FastAPI 送出 `POST /chat`，讓 Provider 請 Ollama 載入並執行指定模型。兩條路徑可用於定位問題發生在哪一層。
 - **結束測試**。在互動提示字元 `>>>` 輸入 `/bye` 或按 `Control+D` 回到終端機。想立即釋放模型記憶體時，執行 `ollama stop qwen2.5:0.5b` 再用 `ollama ps` 確認。要結束整個服務，可退出 macOS Ollama 應用程式，或在執行 `ollama serve` 的終端機按 `Control+C`。
 
+### 2026-12-27 — Phase 2 Document Ingestion and Dense Retrieval
+
+- **資料流程確認**。使用者指出搜尋時要將整個問題轉成向量，再依相似度尋找片段。討論後確認檔名、頁碼和章節存於 Qdrant point 的 payload，向量用於比較，並在確認後開始實作。
+- **擷取與切塊**。`extract_sections` 統一 Markdown 章節、TXT 與 PDF 頁面的文字輸出。`chunk_document` 在每節或每頁內建立 600 字元、80 字元重疊的 chunks。`test_documents.py` 驗證重疊、程式區塊內的標記、UTF-8、PDF 原始頁碼和 chunk ID。
+- **Embedding**。`OllamaEmbedder.embed` 用同一個模型把每段文字轉成一個固定維度的向量。Token Embedding 是模型在 token 層級的表示。測試以模擬傳輸檢查兩種請求的模型名稱、查詢指令及無效向量處理。
+- **索引與檢索**。`DocumentSearch.index_document` 先完成分批 Embedding，再交給 `QdrantStore.index` 配對向量與 payload。`DocumentSearch.search` 用問題向量找出 nearest points，再從 payload 建立引用。測試用固定向量和 Qdrant 記憶體模式驗證排序、引用、重傳和跨批次失敗處理。
+- **實測檢查點**。38 項測試通過。真實 Ollama 和 Qdrant 上跑了五題 dense 基準，並用獨立 PDF 確認引用能指向第 2 頁。完整題目、預期來源和排名見 [Phase 2 進度](STATUS.md#phase-2--document-ingestion-and-dense-retrieval)。
+
+#### 手動檢查與複習
+
+- **Qdrant 與切塊**。用 Dashboard 或 `GET /collections` 選出 collection，再用 `POST /collections/{collection}/points/scroll` 查看 `payload`。從專案根目錄直接呼叫 `chunk_document`，可用 `chunk_id` 對照索引內的原文與來源。實測 `deployment.md` 切出「服務啟動」96 字元和「服務日誌」85 字元。用 12 字元視窗與 4 字元重疊切英文字母時，相鄰片段分別共用 `ijkl` 和 `qrst`。
+- **檢索指標**。Hit Rate@1 計算第一名來自相關文件的題目比例。Recall@3 為前三個 chunk 涵蓋的不同相關文件數除以標註文件數，再取各題平均。MRR@3 取前三名中第一個相關 chunk 的排名倒數，前三名皆未命中時記為 0，再取各題平均。雙來源題的實際排序是「備份、服務啟動、服務日誌」，後兩塊同屬一份文件，Recall 只計一次。
+- **Ollama 複習**。讀取逾時後重試可能重複觸發推論，並增加排隊或運算負載。若 `ollama ls` 列出模型但 `ollama ps` 為空，可用 `ollama run` 或 `POST /chat` 載入聊天模型，或用 `POST /search` 載入 Embedding 模型，再用 `ollama ps` 確認。
+
 ## Questions to Review
 
 - 預設的 `python3` 和 uv 從專案根目錄選出的 Python 為什麼可能不同？
@@ -47,9 +62,11 @@
 - 如果模型已開始生成，但 HTTPX 等不到回覆，自動重試會對 Ollama 造成什麼影響？
 - 為什麼 `GET /health` 是 200，而同時發出的 `POST /chat` 仍可能是 503？
 - 如果 `ollama ls` 列出了模型，但 `ollama ps` 是空的，要如何觸發模型載入？
+- 用另一個 Embedding 模型產生查詢向量時，為什麼需要重建文件索引？
+- Chunk Size 或 Overlap 調大時，對可檢索的上下文與重複結果有什麼影響？
 
 ## Important Decisions
 
 - Phase 0 只建立骨架。Docker daemon 和 Ollama 在本次檢查中無法連線。
 - Phase 1 的模型由後端設定，範例用 `qwen2.5:0.5b`。讀取逾時可設定，API 一次回傳完整回覆。
-- 建議下一階段為 Phase 2，先過文件切塊與 Embeddings 的知識關卡，再接入文件處理和密集檢索。
+- Phase 2 先用來源明確的小型資料建立 dense 基準。下一階段可以用較多標註題目比較 BM25、Hybrid Search 與 Reranking。

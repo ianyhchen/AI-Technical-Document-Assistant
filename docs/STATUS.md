@@ -2,7 +2,63 @@
 
 ## Current Phase
 
-Phase 1 — LLM Provider and Basic API 已完成。Phase 2 尚未開始。
+Phase 2 — Document Ingestion and Dense Retrieval 已完成。Phase 3 尚未開始。
+
+## Phase 2 — Document Ingestion and Dense Retrieval
+
+### Completed
+
+- `POST /documents` 支援 UTF-8 Markdown、TXT 和可擷取文字的 PDF。保留檔名、頁碼、章節、文件 ID 和 chunk ID。
+- 沿用本機 Ollama 的 HTTP 用戶端批次產生 Embedding，並把向量、原文和來源欄位存到 Docker 中的 Qdrant。
+- `POST /search` 對問題產生查詢向量，以 cosine similarity 找出原文片段並回傳引用。
+
+### Modified Files
+
+| 檔案 | 用途 |
+| --- | --- |
+| `backend/documents.py`、`backend/retrieval.py`、`backend/qdrant_store.py` | 文件擷取、切塊、索引流程與檢索結果 |
+| `backend/main.py`、`backend/ollama.py`、`backend/provider.py` | 匯入和搜尋 API、Ollama Embedding、共用上游錯誤處理 |
+| `compose.yaml`、`.env.example`、`pyproject.toml`、`uv.lock` | Qdrant 容器、本機設定與相依套件 |
+| `datasets/phase2/`、`tests/test_documents.py`、`tests/test_retrieval.py` | 原創範例與離線測試 |
+| `README.md`、`backend/README.md`、`docs/STATUS.md`、`docs/LEARNING_LOG.md` | 啟動、API 範例、進度與學習檢查點 |
+
+### Commands and Verification
+
+| 指令或檢查 | 實測結果 |
+| --- | --- |
+| `uv sync`、`docker compose config --quiet` | 完成安裝與鎖定相依套件，Compose 設定通過驗證。 |
+| `docker info --format '{{.ServerVersion}}'`、`docker compose up -d qdrant` | 確認 OrbStack daemon 可用，並啟動 Qdrant v1.21.0。 |
+| `ollama pull qwen3-embedding:0.6b` | 在本機 Ollama v0.40.26 完成下載。模型 digest 為 `ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d`。 |
+| `uv run --offline --locked python -m pytest` | 38 項測試通過。PyMuPDF 的 SWIG 型別出現 5 則匯入棄用警告。 |
+| 暫時啟動 Uvicorn，實際送出 `POST /documents`、`POST /search` 和 `POST /chat` | 成功匯入三份文字範例與人工產生的兩頁 PDF。詢問 UPS 電池檢查頻率時，第 1 名是 `equipment.pdf › p. 2`。Phase 1 的 `/chat` 仍回傳模型答案。 |
+| Qdrant collection 查詢、`points/count`、`points/scroll` 與直接呼叫 `chunk_document` | 複習時預設 collection 有 4 個 points，Phase 2 驗證 collection 有 6 個 points，兩者均使用 1024 維 Cosine。範例驗證 collection 的 `deployment.md` 兩塊文字長度與本機切塊結果相符，分別為 96 和 85 字元。 |
+
+### Dense Retrieval Baseline
+
+先用 `datasets/phase2/` 的三份文件建立索引，共四個 chunk。設定為 600 字元、80 字元重疊、Ollama `qwen3-embedding:0.6b` 和 Qdrant cosine。使用獨立的 collection prefix，讓範例索引和日常資料分開。依 README 的 API 範例逐份上傳，再用下表問題送出 `limit: 3` 即可重跑。PDF 引用驗證在這組查詢之後執行。
+
+| 來源 | 預期 document ID |
+| --- | --- |
+| `deployment.md` | `6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e` |
+| `backups.txt` | `1d64f4e14c3e9c639d3754b94c8eb41b679ef9bae736195215ade8d238162e6c` |
+| `network.md` | `ef5a10cadc58ae2736051a206fc93b53a3ea9ca64f431b05c88f318d6876451d` |
+
+| 範例問題 | 預期來源 | 實際前三個 chunk |
+| --- | --- | --- |
+| 如何確認服務已經準備好？ | `deployment.md` | 服務啟動 → 備份 → 服務日誌 |
+| 怎麼看後端最後幾行日誌？ | `deployment.md` | 服務日誌 → 備份 → 服務啟動 |
+| 資料庫快照應保留多久？ | `backups.txt` | 備份 → 服務日誌 → 服務啟動 |
+| 人在辦公室外面時，怎麼登入內部工具？ | `network.md` | VPN 連線 → 服務日誌 → 備份 |
+| 如何確認 API 與資料庫備份都可正常使用？ | `deployment.md`、`backups.txt` | 備份 → 服務啟動 → 服務日誌 |
+
+實測 **Hit Rate@1 = 1.000、Recall@3 = 1.000、MRR@3 = 1.000**。相關性依 document ID 判定。Recall 的分子計算前 3 個 chunk 中的不同相關文件，MRR 使用第一個相關 chunk 的排名。這是本專案第一份檢索基準，只有五題與三份文件，適合確認整合流程。後續可用較多標註題目比較 dense、hybrid 和 reranking。
+
+### Decisions, Limitations, and Next Phase
+
+- 依 Markdown 章節或 PDF 頁面切分，再按字元數滑動切塊。重疊以局部上下文為主，標題支援 ATX 格式，掃描 PDF 之後需要 OCR。
+- 採用同一個 Embedding 模型處理文件和問題，Qwen 查詢使用模型建議的查詢指令。每個模型名稱使用自己的 Qdrant collection。上傳同名同內容的文件會更新相同 points，內容修改後會建立另一份版本。
+- 每份上傳以 10 MiB、500 個 chunk 為限。先完成整份文件的 Embedding 再寫入索引，便於安全重送同一份文件。Qdrant 容器與 Ollama Embedding 模型保留在本機，臨時驗證用的 FastAPI 已停止。
+- 建議下一階段為 Phase 3。先過 BM25、Hybrid Search、RRF、Reranking 與檢索評估等知識關卡。
 
 ## Phase 1 — LLM Provider and Basic API
 
@@ -99,4 +155,4 @@ Phase 0 沒有應用程式程式碼，驗證以文件、設定與目錄檢查為
 
 ## Last Updated
 
-2026-12-26
+2026-12-27
