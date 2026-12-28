@@ -2,7 +2,48 @@
 
 ## Current Phase
 
-Phase 3 — Hybrid Search, Reranking, and Evaluation 已完成。目前停在 Phase 3。
+Phase 4 — Minimal Vue UI 已完成。目前停在 Phase 4。
+
+## Phase 4 — Minimal Vue UI
+
+### Completed
+
+- 建立 Vue 3 + Vite 頁籤與共用 Fetch API。Chat 接上文件上傳、Dense 檢索與本機回答，並顯示送給模型的片段與來源。
+- Evaluation 透過唯讀的 `GET /evaluation` 載入 Phase 3 實測 JSON，可切換 K。Benchmark 顯示尚無推論量測的空狀態。
+- Chat 提供搜尋中、生成中、上傳中、找不到來源和請求失敗的狀態。空結果和搜尋錯誤會停在檢索階段，並保留輸入問題。
+
+### Modified Files
+
+| 檔案 | 用途 |
+| --- | --- |
+| `frontend/package.json`、`frontend/package-lock.json`、`frontend/index.html`、`frontend/vite.config.js` | Vue 與 Vite 依賴、入口與 API proxy |
+| `frontend/src/` | 頁籤、Chat、Evaluation、Benchmark 空狀態、API 呼叫與樣式 |
+| `backend/main.py`、`tests/test_api.py` | 讀取已保存的評估報告，驗證成功和缺少檔案 |
+| `README.md`、`frontend/README.md`、`docs/STATUS.md`、`docs/LEARNING_LOG.md` | 啟動步驟、驗證與學習紀錄 |
+
+### Commands and Verification
+
+| 指令或檢查 | 結果 |
+| --- | --- |
+| `npm install`、`npm ci --offline`、`npm run build` | 初次安裝需核准連線 npm registry。使用 Node 24.16.0、Vue 3.5.48、Vite 8.4.6，鎖定檔可重裝，前端建置成功。 |
+| `uv run --locked --offline --extra rerank python -m pytest` | 45 項通過，另有 5 則既有的 PyMuPDF SWIG 匯入棄用警告。 |
+| 暫時啟動 FastAPI 與 Vite，使用無頭 Chrome 驗證 | multipart 上傳實際建立一段 Qdrant 索引，搜尋取回來源，瀏覽器把原文傳給 Ollama 並呈現回答及引用。Evaluation 的 K=3、K=1 與已存報告一致。375px 寬度可操作頁籤、切換 K，Benchmark 顯示空狀態。 |
+| 瀏覽器攔截搜尋請求以控制回應 | 運行中停用重送。 `200 []` 顯示 Empty，`503` 顯示 Error 並保留原問題，兩者均停在檢索階段。臨時前後端已停止，合成文件保留於測試 collection prefix `phase4_check_17368aee`。 |
+
+### 問答呈現調整
+
+- 問題、模型回答及參考來源各有自己的區塊。來源保留與文中標註對應的編號，原文可按需展開。
+- 問答提示要求直接輸出正文，並在末尾提供引用編號。前端把模型回傳的引用集中顯示在回答後方，並將「痕跡」或「痕迹」標題辨識為引用段落。
+- `npm run build` 通過。用隔離埠的 Vite preview 和無頭 Chrome 回歸驗證上傳、真實問答、來源展開和收合，以及舊標題的顯示替換。
+- 前端在顯示前使用 `opencc-js` 1.4.2 將模型回答轉成台灣繁體。用瀏覽器驗證簡繁混寫、引用編號、API 路徑與來源原文。重新建置通過，Vite 針對約 1.10 MB 的獨立字典 chunk 顯示大小提示。字典於首次取得回答時按需載入。
+- 用「如何確保服務上線？」重現模型逐段照抄。原本的 Dense 前三名包含服務啟動（0.544）、備份（0.383）及服務日誌（0.376）。前端現在保留第一名，附加片段需達 cosine 0.40 才送進模型。以 Phase 3 的 24 題重跑，傳給模型的候選總數從 72 減到 66，文件級 Recall@3 仍為 1.0000。這個門檻以目前的小型語料與 Embedding 模型核對。
+- 回答正文和末尾引用由介面分開呈現。`frontend/src/answer.js` 辨識並去重有效的模型引用，保留程式碼中的括號，遇到完整照抄多段原文時提示使用者查看來源。模型只收到一段資料且未標註引用時，畫面會明確標示本次提供的來源。重測部署題時，兩次模型回覆都聚焦於啟動服務，但具體步驟仍有省略。驗證了帶引用與漏標引用兩種實際回覆。
+
+### Decisions, Limitations, and Next Phase
+
+- Vue 先呼叫既有 `/search`，再將最多三個片段連同問題送到 `/chat`。回答使用單次完整 JSON，來源清單代表模型實際收到的片段。
+- 開發和 preview 使用 Vite proxy。獨立靜態部署須配置相同的轉送路由。Evaluation 顯示已存報告；Benchmark 頁面目前提供空狀態。
+- 建議下一階段為 Phase 5，先過 Agent loop 和 Tool Calling 的知識關卡。
 
 ## Phase 3 — Hybrid Search, Reranking, and Evaluation
 
@@ -48,7 +89,7 @@ Phase 3 — Hybrid Search, Reranking, and Evaluation 已完成。目前停在 Ph
 
 - BM25 每次從 Qdrant 讀取 payload 並計算語料統計，適合目前的小語料與既有索引。大語料須考慮獨立的倒排索引。重排配對最多 512 tokens，並保留融合名次作為同分順序。
 - 這次 24 題的融合候選已涵蓋所有標註來源，因此漏召回的邊界由固定候選測試驗證。樣本為小型原創技術語料，採文件級標註，足以檢查流程和逐題差異。模型下載快取位於本機暫存目錄。
-- 建議下一階段為 Phase 4，先說明 Vue 與後端 API 的整合，再接上文件上傳與結果顯示。
+- Phase 4 的 Vue 介面沿用本階段的已存評估報告。
 
 ## Phase 2 — Document Ingestion and Dense Retrieval
 
@@ -201,4 +242,4 @@ Phase 0 沒有應用程式程式碼，驗證以文件、設定與目錄檢查為
 
 ## Last Updated
 
-2026-12-28
+2026-12-29

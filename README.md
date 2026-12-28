@@ -118,6 +118,18 @@ Ollama 有 `qwen3-embedding:0.6b` 後，可以重跑 24 題評估。評估使用
 uv run --locked --extra rerank python -m benchmarks.evaluate_retrieval --output /tmp/phase3-results.json
 ```
 
+## 啟動 Vue 前端
+
+保持 FastAPI、Ollama 與 Qdrant 執行。在另一個終端機，從專案根目錄執行：
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+開啟 [本機前端](http://localhost:5173)。Chat 可匯入文件並顯示帶來源的回答，Evaluation 讀取 `GET /evaluation` 的 Phase 3 紀錄，Benchmark 顯示量測空狀態。建置與預覽方式見 [前端 README](frontend/README.md)。
+
 ## 執行測試
 
 ```sh

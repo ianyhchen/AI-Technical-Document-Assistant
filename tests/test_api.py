@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import httpx
 import pytest
@@ -45,6 +46,26 @@ async def test_health_reports_api_liveness(api: tuple[httpx.AsyncClient, FakePro
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
     assert provider.messages == []
+
+
+async def test_evaluation_serves_the_saved_report(
+    api: tuple[httpx.AsyncClient, FakeProvider],
+) -> None:
+    client, provider = api
+    response = await client.get("/evaluation")
+    assert response.status_code == 200
+    report = response.json()
+    assert report["settings"]["top_k"] == [1, 3, 5]
+    assert set(report["metrics"]) == {"dense", "bm25", "hybrid", "hybrid_rerank"}
+    assert provider.messages == []
+
+
+async def test_evaluation_reports_a_missing_file(
+    api: tuple[httpx.AsyncClient, FakeProvider], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client, _ = api
+    monkeypatch.setattr("backend.main.EVALUATION_REPORT", tmp_path / "not-found.json")
+    assert (await client.get("/evaluation")).status_code == 404
 
 
 async def test_chat_returns_provider_answer(api: tuple[httpx.AsyncClient, FakeProvider]) -> None:

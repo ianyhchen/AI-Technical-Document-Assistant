@@ -2,11 +2,12 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from math import isfinite
+from pathlib import Path
 from typing import Annotated
 
 import httpx
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field, StringConstraints
 from qdrant_client import AsyncQdrantClient
 
@@ -28,6 +29,7 @@ from backend.retrieval import (
 )
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+EVALUATION_REPORT = Path(__file__).resolve().parents[1] / "benchmarks" / "phase3-results.json"
 
 
 @asynccontextmanager
@@ -112,6 +114,13 @@ async def provider_error(_: Request, exc: Exception) -> JSONResponse:
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/evaluation")
+def evaluation() -> FileResponse:
+    if not EVALUATION_REPORT.is_file():
+        raise HTTPException(status_code=404, detail="The evaluation report is not available.")
+    return FileResponse(EVALUATION_REPORT, media_type="application/json")
 
 
 @app.post("/chat")

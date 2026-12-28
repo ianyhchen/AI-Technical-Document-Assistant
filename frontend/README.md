@@ -1,3 +1,27 @@
 # Frontend
 
-Vue 3 + Vite 前端的預留目錄。Phase 4 會在這裡加入聊天、文件上傳、引用與檢索評估介面。
+Vue 3 + Vite 前端，已在 Node.js 24.16.0 驗證。
+
+先依[後端啟動方式](../README.md#啟動後端)啟動 FastAPI，並讓 [Ollama 與 Qdrant](../README.md#匯入與搜尋文件) 可用。若 FastAPI 已經在執行，請重新啟動以載入 `GET /evaluation`。
+
+在 `frontend/` 執行：
+
+```sh
+npm ci
+npm run dev
+```
+
+開啟 [本機前端](http://localhost:5173)。Vite 預設把 `/api/` 轉送到 `http://127.0.0.1:8000`，也可在啟動 Vite 時用 `FASTAPI_URL` 指向其他後端位址。
+
+- **Chat**。上傳 Markdown、TXT 或含文字的 PDF。提問時先用 `/search` 取得最多三個片段，再將同一批原文送給 `/chat`，並顯示回答與來源。
+- **Evaluation**。讀取保存的 Phase 3 報告，切換 K 以查看四種策略的 Hit Rate、Recall、MRR。
+- **Benchmark**。顯示推論量測的空狀態，結果由 Phase 6 提供。
+
+建置並在本機預覽：
+
+```sh
+npm run build
+npm run preview
+```
+
+建置檔在 `dist/`。Vite preview 提供相同的 API 轉送。若另外部署靜態檔，該服務也須將 `/api/` 轉送至 FastAPI。

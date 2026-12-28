@@ -13,7 +13,7 @@
 - [ ] Agent Loop and Tool Calling
 - [ ] OCR and Structured Extraction
 - [ ] Inference Benchmarking
-- [ ] Vue API Integration
+- [x] Vue API Integration（實作與 Streaming 概念）
 
 ## Completed Topics
 
@@ -69,6 +69,21 @@
 - **策略 → K → 指標**。`metrics.hybrid["3"].recall` 表示在 Hybrid 的排名裡，每題取前 3 個 chunks，以不同相關文件數計算 Recall，再對 24 題取平均。本次是 0.9792。`candidate_limit: 8` 則是每路檢索及融合後的候選上限。
 - **逐題核對**。q21 需要備份和部署兩份來源。Hybrid 中「服務日誌」在第 6 名，「服務啟動」在第 7 名，因此部署文件已進候選池，`rerank_candidate_recall` 是 1.0。重排把「服務啟動」提到第 2 名，讓 Recall@3 從 1/2 升到 2/2。備份始終排第 1，Hit 和倒數排名維持 1。這次依文件 ID 計分，若要衡量章節命中，可改標註 chunk ID。 [q21 JSON 紀錄](../benchmarks/phase3-results.json)
 
+### 2026-12-28 — Phase 4 Minimal Vue UI
+
+- **Vue 與 FastAPI**。`frontend/src/api.js` 集中 Fetch 呼叫與 HTTP 錯誤檢查。Vite proxy 把 `/api/` 轉送到本機後端。上傳用 `FormData`，提問用 JSON。
+- **文件問答**。`ChatView.vue` 先查 `/search`，再將問題和原文片段送到 `/chat`，最後顯示回答及實際提供的來源。直接呼叫 `/chat` 可以進行一般問答。需要文件依據時，先檢索才能把原文交給模型。
+- **狀態檢查**。使用者確認 `200 []` 是 Empty，`503` 是 Error。兩者都保留問題，前者提示匯入文件或改寫問題，後者顯示錯誤訊息。瀏覽器驗證了狀態分支與等待時停用重送。
+- **資料來源與串流概念**。Evaluation 讀取 Phase 3 JSON，依策略及 K 呈現指標。Benchmark 等待 Phase 6 的量測資料。非串流一次讀取 JSON；串流逐段解碼回覆、追加文字，並處理完成、中止與中途錯誤。
+- **驗證**。45 項 pytest 與前端建置通過。實際操作上傳、檢索、回答與引用，並驗證切換 K 和 Benchmark 空狀態。 [執行與驗證紀錄](STATUS.md#phase-4--minimal-vue-ui)
+
+#### RAG 資料流程與引用
+
+- **Retrieval → Augmentation → Generation**。`/search` 找到片段原文和來源欄位。Vue 篩選片段、分配編號，將資料和問題一起送到 `/chat`。Ollama 產生回答文字，前端用 OpenCC 將回答轉成台灣繁體。原始文件片段可在參考來源中展開核對。
+- **候選品質會影響回答**。詢問「如何確保服務上線？」時，原先送入的三段也包含備份與服務日誌，模型曾把三段一起照抄。前端現在保留第一名，其他 Dense 片段須達 cosine 0.40 才送入模型。這題因此只提供服務啟動片段。24 題小型基準的候選從 72 減到 66，文件級 Recall@3 維持 1.0000。
+- **模型引用與提供的來源**。模型標註的編號會由前端檢查是否對應本次候選、去重後排到回答末尾。如果模型漏標，畫面會說明未標註，或在只提供一段時列出「本次提供給模型的來源」。即使編號有效，仍要用原文確認它是否支持模型的敘述。
+- **回答呈現**。問題、模型回答與可展開的參考來源分區顯示。瀏覽器已驗證簡繁混寫轉換、引用移到末尾、技術字串的保留，以及模型照抄來源時顯示提示。 [驗證與已知限制](STATUS.md#問答呈現調整)
+
 ## Questions to Review
 
 - 預設的 `python3` 和 uv 從專案根目錄選出的 Python 為什麼可能不同？
@@ -80,6 +95,8 @@
 - 用另一個 Embedding 模型產生查詢向量時，為什麼需要重建文件索引？
 - Chunk Size 或 Overlap 調大時，對可檢索的上下文與重複結果有什麼影響？
 - q21 若在 RRF 後只保留三筆候選，重排還有機會把部署文件移進前三嗎？
+- 改用串流後，前端應在什麼時候開始更新回答？中途斷線時，如何顯示已收到的部分？
+- 「本次提供給模型的來源」和模型在回答中標註的引用，各能證明什麼？
 
 ## Important Decisions
 
