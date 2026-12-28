@@ -1,0 +1,1519 @@
+{
+  "settings": {
+    "ollama_version": "0.40.26",
+    "embedding_model": "qwen3-embedding:0.6b",
+    "embedding_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "reranker_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "reranker_device": "cpu",
+    "vector_store": "Qdrant client local (memory), cosine",
+    "chunk_size": 600,
+    "chunk_overlap": 80,
+    "candidate_limit": 8,
+    "rrf_constant": 60,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "top_k": [
+      1,
+      3,
+      5
+    ],
+    "question_count": 24,
+    "questions_by_kind": {
+      "keyword": 10,
+      "paraphrase": 10,
+      "multi_source": 4
+    },
+    "document_count": 11,
+    "chunk_count": 20
+  },
+  "metrics": {
+    "dense": {
+      "1": {
+        "hit_rate": 0.9583333333333334,
+        "recall": 0.875,
+        "mrr": 0.9583333333333334
+      },
+      "3": {
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 0.9791666666666666
+      },
+      "5": {
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 0.9791666666666666
+      }
+    },
+    "bm25": {
+      "1": {
+        "hit_rate": 1.0,
+        "recall": 0.9166666666666666,
+        "mrr": 1.0
+      },
+      "3": {
+        "hit_rate": 1.0,
+        "recall": 0.9791666666666666,
+        "mrr": 1.0
+      },
+      "5": {
+        "hit_rate": 1.0,
+        "recall": 0.9791666666666666,
+        "mrr": 1.0
+      }
+    },
+    "hybrid": {
+      "1": {
+        "hit_rate": 1.0,
+        "recall": 0.9166666666666666,
+        "mrr": 1.0
+      },
+      "3": {
+        "hit_rate": 1.0,
+        "recall": 0.9791666666666666,
+        "mrr": 1.0
+      },
+      "5": {
+        "hit_rate": 1.0,
+        "recall": 0.9791666666666666,
+        "mrr": 1.0
+      }
+    },
+    "hybrid_rerank": {
+      "1": {
+        "hit_rate": 1.0,
+        "recall": 0.9166666666666666,
+        "mrr": 1.0
+      },
+      "3": {
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "5": {
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "documents": {
+    "backups.txt": "1d64f4e14c3e9c639d3754b94c8eb41b679ef9bae736195215ade8d238162e6c",
+    "deployment.md": "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e",
+    "network.md": "ef5a10cadc58ae2736051a206fc93b53a3ea9ca64f431b05c88f318d6876451d",
+    "containers.md": "854ae421b5cc170b25aa98e5339c7f35af92512e2e597bcbd8f123ca0dd35895",
+    "embedding.md": "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7",
+    "evaluation.md": "7828d1f9156e21b0a60027acb0177755f54e3045d4e25a0be23637b0de535493",
+    "http.md": "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060",
+    "ingestion.md": "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf",
+    "models.md": "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5",
+    "qdrant.md": "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46",
+    "retrieval.md": "990607f761bde05b948bbb4e3ae600364d8c2a69a03c6cd9f80da235064eb0c6"
+  },
+  "chunks": {
+    "067e6ce9-d3a1-579d-9822-ab8a0579e880": {
+      "filename": "http.md",
+      "document_id": "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060",
+      "section": "HTTPX 逾時"
+    },
+    "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16": {
+      "filename": "qdrant.md",
+      "document_id": "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46",
+      "section": "持久化資料"
+    },
+    "22cec617-2ec0-5502-9344-eccfb0046a87": {
+      "filename": "network.md",
+      "document_id": "ef5a10cadc58ae2736051a206fc93b53a3ea9ca64f431b05c88f318d6876451d",
+      "section": "VPN 連線"
+    },
+    "3531f129-7c4e-500b-b752-37cd3ee06d74": {
+      "filename": "containers.md",
+      "document_id": "854ae421b5cc170b25aa98e5339c7f35af92512e2e597bcbd8f123ca0dd35895",
+      "section": "本機埠佔用"
+    },
+    "4ff58f82-c00a-561c-805d-8e58fc70339b": {
+      "filename": "evaluation.md",
+      "document_id": "7828d1f9156e21b0a60027acb0177755f54e3045d4e25a0be23637b0de535493",
+      "section": "出現位置"
+    },
+    "64145a60-1ea5-5648-a4a3-8f5535453c3d": {
+      "filename": "qdrant.md",
+      "document_id": "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46",
+      "section": "Point 與來源"
+    },
+    "689cc770-cbc3-5c02-833f-5ae48988d9a8": {
+      "filename": "models.md",
+      "document_id": "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5",
+      "section": "模型缺失"
+    },
+    "703401c7-2d02-5703-a4af-5e58b7783ab1": {
+      "filename": "ingestion.md",
+      "document_id": "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf",
+      "section": "切塊與重疊"
+    },
+    "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb": {
+      "filename": "backups.txt",
+      "document_id": "1d64f4e14c3e9c639d3754b94c8eb41b679ef9bae736195215ade8d238162e6c",
+      "section": null
+    },
+    "77106f4c-5411-5acf-aa1e-1aa66cb23da0": {
+      "filename": "ingestion.md",
+      "document_id": "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf",
+      "section": "PDF 匯入"
+    },
+    "7e316ca3-4815-5a8c-8ced-8fd88a56b173": {
+      "filename": "http.md",
+      "document_id": "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060",
+      "section": "API 錯誤映射"
+    },
+    "80417536-cdac-5f26-81dd-f5b8fbf8537d": {
+      "filename": "embedding.md",
+      "document_id": "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7",
+      "section": "更換向量模型"
+    },
+    "864f4cca-b78e-5d16-9fd2-22c852cacab6": {
+      "filename": "models.md",
+      "document_id": "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5",
+      "section": "模型載入狀態"
+    },
+    "9e0b00b0-f171-5938-b46b-a80ebf196023": {
+      "filename": "deployment.md",
+      "document_id": "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e",
+      "section": "服務啟動"
+    },
+    "a9edfb18-e28a-5d92-934d-42f73538cf17": {
+      "filename": "containers.md",
+      "document_id": "854ae421b5cc170b25aa98e5339c7f35af92512e2e597bcbd8f123ca0dd35895",
+      "section": "Docker 模式"
+    },
+    "b8765ff2-4750-50c7-abf3-f0465067ee43": {
+      "filename": "embedding.md",
+      "document_id": "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7",
+      "section": "批次向量化"
+    },
+    "be141f3f-b3ef-5d89-9501-55a038ea8421": {
+      "filename": "retrieval.md",
+      "document_id": "990607f761bde05b948bbb4e3ae600364d8c2a69a03c6cd9f80da235064eb0c6",
+      "section": "融合與候選"
+    },
+    "c2596207-c8c8-5256-baa1-25a63ae8d395": {
+      "filename": "retrieval.md",
+      "document_id": "990607f761bde05b948bbb4e3ae600364d8c2a69a03c6cd9f80da235064eb0c6",
+      "section": "重排"
+    },
+    "e0fec256-6d9f-5210-a78d-48c54f6d1b95": {
+      "filename": "deployment.md",
+      "document_id": "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e",
+      "section": "服務日誌"
+    },
+    "e39f44a1-2ae8-50b8-a629-bd36cda990a7": {
+      "filename": "evaluation.md",
+      "document_id": "7828d1f9156e21b0a60027acb0177755f54e3045d4e25a0be23637b0de535493",
+      "section": "召回量"
+    }
+  },
+  "queries": [
+    {
+      "id": "q01",
+      "kind": "keyword",
+      "query": "model is unavailable 時 OLLAMA_MODEL 要怎麼檢查？",
+      "relevant": [
+        "models.md"
+      ],
+      "relevant_document_ids": [
+        "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5"
+      ],
+      "rankings": {
+        "dense": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95"
+        ],
+        "bm25": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16"
+        ],
+        "hybrid": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17"
+        ],
+        "hybrid_rerank": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q02",
+      "kind": "keyword",
+      "query": "ollama ls 和 ollama ps 的輸出各代表什麼？",
+      "relevant": [
+        "models.md"
+      ],
+      "relevant_document_ids": [
+        "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5"
+      ],
+      "rankings": {
+        "dense": [
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17"
+        ],
+        "bm25": [
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0"
+        ],
+        "hybrid": [
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95"
+        ],
+        "hybrid_rerank": [
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q03",
+      "kind": "paraphrase",
+      "query": "上游可能已經在算答案，我這邊等不到回覆就再送會有什麼風險？",
+      "relevant": [
+        "http.md"
+      ],
+      "relevant_document_ids": [
+        "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060"
+      ],
+      "rankings": {
+        "dense": [
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43"
+        ],
+        "bm25": [
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16"
+        ],
+        "hybrid": [
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ],
+        "hybrid_rerank": [
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q04",
+      "kind": "keyword",
+      "query": "ProviderTimeout 會映射成哪個 HTTP 狀態碼？",
+      "relevant": [
+        "http.md"
+      ],
+      "relevant_document_ids": [
+        "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060"
+      ],
+      "rankings": {
+        "dense": [
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395"
+        ],
+        "bm25": [
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "22cec617-2ec0-5502-9344-eccfb0046a87"
+        ],
+        "hybrid": [
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0"
+        ],
+        "hybrid_rerank": [
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q05",
+      "kind": "keyword",
+      "query": "Qdrant points/scroll 可以找到 filename 和 chunk_id 嗎？",
+      "relevant": [
+        "qdrant.md"
+      ],
+      "relevant_document_ids": [
+        "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46"
+      ],
+      "rankings": {
+        "dense": [
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ],
+        "bm25": [
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395"
+        ],
+        "hybrid": [
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ],
+        "hybrid_rerank": [
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q06",
+      "kind": "paraphrase",
+      "query": "向量庫的容器關掉再打開，原本建立好的資料從哪裡恢復？",
+      "relevant": [
+        "qdrant.md"
+      ],
+      "relevant_document_ids": [
+        "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46"
+      ],
+      "rankings": {
+        "dense": [
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395"
+        ],
+        "bm25": [
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ],
+        "hybrid": [
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17"
+        ],
+        "hybrid_rerank": [
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q07",
+      "kind": "paraphrase",
+      "query": "新舊的表示模型維度相同，有必要把原始文件轉換一遍嗎？",
+      "relevant": [
+        "embedding.md"
+      ],
+      "relevant_document_ids": [
+        "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7"
+      ],
+      "rankings": {
+        "dense": [
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb"
+        ],
+        "bm25": [
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43"
+        ],
+        "hybrid": [
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ],
+        "hybrid_rerank": [
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q08",
+      "kind": "keyword",
+      "query": "如何用 /api/embed 一次輸入多段文字？",
+      "relevant": [
+        "embedding.md"
+      ],
+      "relevant_document_ids": [
+        "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7"
+      ],
+      "rankings": {
+        "dense": [
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395"
+        ],
+        "bm25": [
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ],
+        "hybrid": [
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ],
+        "hybrid_rerank": [
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q09",
+      "kind": "paraphrase",
+      "query": "掃描的手冊無法選取文字，要先做什麼再匯入？",
+      "relevant": [
+        "ingestion.md"
+      ],
+      "relevant_document_ids": [
+        "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf"
+      ],
+      "rankings": {
+        "dense": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "22cec617-2ec0-5502-9344-eccfb0046a87"
+        ],
+        "bm25": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ],
+        "hybrid": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d"
+        ],
+        "hybrid_rerank": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q10",
+      "kind": "keyword",
+      "query": "Chunk size 和 overlap 的預設字元數是多少？",
+      "relevant": [
+        "ingestion.md"
+      ],
+      "relevant_document_ids": [
+        "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf"
+      ],
+      "rankings": {
+        "dense": [
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ],
+        "bm25": [
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173"
+        ],
+        "hybrid": [
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b"
+        ],
+        "hybrid_rerank": [
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q11",
+      "kind": "paraphrase",
+      "query": "一個正確答案沒進入前段找到的清單，後面的模型能把它補回來嗎？",
+      "relevant": [
+        "retrieval.md"
+      ],
+      "relevant_document_ids": [
+        "990607f761bde05b948bbb4e3ae600364d8c2a69a03c6cd9f80da235064eb0c6"
+      ],
+      "rankings": {
+        "dense": [
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ],
+        "bm25": [
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d"
+        ],
+        "hybrid": [
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d"
+        ],
+        "hybrid_rerank": [
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q12",
+      "kind": "keyword",
+      "query": "RRF 是如何利用 BM25 和 Dense 的排序？",
+      "relevant": [
+        "retrieval.md"
+      ],
+      "relevant_document_ids": [
+        "990607f761bde05b948bbb4e3ae600364d8c2a69a03c6cd9f80da235064eb0c6"
+      ],
+      "rankings": {
+        "dense": [
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0"
+        ],
+        "bm25": [
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95"
+        ],
+        "hybrid": [
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8"
+        ],
+        "hybrid_rerank": [
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q13",
+      "kind": "keyword",
+      "query": "Cannot connect to the Docker daemon，要怎麼檢查？",
+      "relevant": [
+        "containers.md"
+      ],
+      "relevant_document_ids": [
+        "854ae421b5cc170b25aa98e5339c7f35af92512e2e597bcbd8f123ca0dd35895"
+      ],
+      "rankings": {
+        "dense": [
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "22cec617-2ec0-5502-9344-eccfb0046a87"
+        ],
+        "bm25": [
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74"
+        ],
+        "hybrid": [
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173"
+        ],
+        "hybrid_rerank": [
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q14",
+      "kind": "paraphrase",
+      "query": "本機後端的預設埠已有人在用，要怎麼另外開一份？",
+      "relevant": [
+        "containers.md"
+      ],
+      "relevant_document_ids": [
+        "854ae421b5cc170b25aa98e5339c7f35af92512e2e597bcbd8f123ca0dd35895"
+      ],
+      "rankings": {
+        "dense": [
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8"
+        ],
+        "bm25": [
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880"
+        ],
+        "hybrid": [
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16"
+        ],
+        "hybrid_rerank": [
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q15",
+      "kind": "keyword",
+      "query": "MRR@3 第一筆相關結果排第二名時，這題貢獻多少？",
+      "relevant": [
+        "evaluation.md"
+      ],
+      "relevant_document_ids": [
+        "7828d1f9156e21b0a60027acb0177755f54e3045d4e25a0be23637b0de535493"
+      ],
+      "rankings": {
+        "dense": [
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74"
+        ],
+        "bm25": [
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16"
+        ],
+        "hybrid": [
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ],
+        "hybrid_rerank": [
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q16",
+      "kind": "paraphrase",
+      "query": "一題需要兩份資料，同一篇的兩段有算涵蓋兩份嗎？",
+      "relevant": [
+        "evaluation.md"
+      ],
+      "relevant_document_ids": [
+        "7828d1f9156e21b0a60027acb0177755f54e3045d4e25a0be23637b0de535493"
+      ],
+      "rankings": {
+        "dense": [
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0"
+        ],
+        "bm25": [
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ],
+        "hybrid": [
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb"
+        ],
+        "hybrid_rerank": [
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q17",
+      "kind": "keyword",
+      "query": "部署後 GET /health 應該回什麼狀態才算就緒？",
+      "relevant": [
+        "deployment.md"
+      ],
+      "relevant_document_ids": [
+        "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e"
+      ],
+      "rankings": {
+        "dense": [
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880"
+        ],
+        "bm25": [
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95"
+        ],
+        "hybrid": [
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ],
+        "hybrid_rerank": [
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q18",
+      "kind": "paraphrase",
+      "query": "怎麼讓終端機一直顯示後端新增的日誌？",
+      "relevant": [
+        "deployment.md"
+      ],
+      "relevant_document_ids": [
+        "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e"
+      ],
+      "rankings": {
+        "dense": [
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173"
+        ],
+        "bm25": [
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7"
+        ],
+        "hybrid": [
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d"
+        ],
+        "hybrid_rerank": [
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q19",
+      "kind": "paraphrase",
+      "query": "資料庫每天幾點留下可還原的版本，多久會清理？",
+      "relevant": [
+        "backups.txt"
+      ],
+      "relevant_document_ids": [
+        "1d64f4e14c3e9c639d3754b94c8eb41b679ef9bae736195215ade8d238162e6c"
+      ],
+      "rankings": {
+        "dense": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ],
+        "bm25": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880"
+        ],
+        "hybrid": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1"
+        ],
+        "hybrid_rerank": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q20",
+      "kind": "paraphrase",
+      "query": "我在辦公室外，登入私人網路的工具要經過哪些驗證？",
+      "relevant": [
+        "network.md"
+      ],
+      "relevant_document_ids": [
+        "ef5a10cadc58ae2736051a206fc93b53a3ea9ca64f431b05c88f318d6876451d"
+      ],
+      "rankings": {
+        "dense": [
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17"
+        ],
+        "bm25": [
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d"
+        ],
+        "hybrid": [
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0"
+        ],
+        "hybrid_rerank": [
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q21",
+      "kind": "multi_source",
+      "query": "如何確認 API 已上線，以及資料庫備份確實能還原？",
+      "relevant": [
+        "deployment.md",
+        "backups.txt"
+      ],
+      "relevant_document_ids": [
+        "1d64f4e14c3e9c639d3754b94c8eb41b679ef9bae736195215ade8d238162e6c",
+        "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e"
+      ],
+      "rankings": {
+        "dense": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d"
+        ],
+        "bm25": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95"
+        ],
+        "hybrid": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173"
+        ],
+        "hybrid_rerank": [
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q22",
+      "kind": "multi_source",
+      "query": "我要切換 Embedding 模型並在重啟容器後保留新索引，該注意什麼？",
+      "relevant": [
+        "embedding.md",
+        "qdrant.md"
+      ],
+      "relevant_document_ids": [
+        "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46",
+        "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7"
+      ],
+      "rankings": {
+        "dense": [
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb"
+        ],
+        "bm25": [
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395"
+        ],
+        "hybrid": [
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95"
+        ],
+        "hybrid_rerank": [
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q23",
+      "kind": "multi_source",
+      "query": "聊天 API 回 503 時如何區分模型沒裝和讀取逾時？",
+      "relevant": [
+        "models.md",
+        "http.md"
+      ],
+      "relevant_document_ids": [
+        "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5",
+        "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060"
+      ],
+      "rankings": {
+        "dense": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "9e0b00b0-f171-5938-b46b-a80ebf196023"
+        ],
+        "bm25": [
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16"
+        ],
+        "hybrid": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74"
+        ],
+        "hybrid_rerank": [
+          "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    },
+    {
+      "id": "q24",
+      "kind": "multi_source",
+      "query": "從掃描 PDF 取得原文後，怎麼保留並檢查向量搜尋結果的來源頁碼？",
+      "relevant": [
+        "ingestion.md",
+        "qdrant.md"
+      ],
+      "relevant_document_ids": [
+        "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46",
+        "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf"
+      ],
+      "rankings": {
+        "dense": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1"
+        ],
+        "bm25": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "4ff58f82-c00a-561c-805d-8e58fc70339b"
+        ],
+        "hybrid": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74"
+        ],
+        "hybrid_rerank": [
+          "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "be141f3f-b3ef-5d89-9501-55a038ea8421"
+        ]
+      },
+      "rerank_candidate_recall": 1.0
+    }
+  ]
+}

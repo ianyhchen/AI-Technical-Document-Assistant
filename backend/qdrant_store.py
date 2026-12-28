@@ -71,6 +71,23 @@ class QdrantStore:
             ]
             await self.client.upsert(self.collection, points=points, wait=True)
 
+    async def list_chunks(self) -> list[Chunk]:
+        chunks: list[Chunk] = []
+        with _qdrant_errors():
+            if not await self.client.collection_exists(self.collection):
+                return chunks
+            offset = None
+            while True:
+                page, offset = await self.client.scroll(
+                    self.collection, offset=offset, limit=256, with_payload=True, with_vectors=False
+                )
+                try:
+                    chunks.extend(Chunk.model_validate(point.payload) for point in page)
+                except ValidationError as exc:
+                    raise ProviderResponseError("Qdrant returned invalid source metadata.") from exc
+                if offset is None:
+                    return chunks
+
     async def search(self, vector: list[float], limit: int) -> list[SearchHit]:
         with _qdrant_errors():
             if not await self.client.collection_exists(self.collection):

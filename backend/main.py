@@ -19,7 +19,13 @@ from backend.provider import (
     ProviderUnavailable,
 )
 from backend.qdrant_store import QdrantStore, SearchHit
-from backend.retrieval import DocumentSearch, IndexedDocument
+from backend.reranking import DEFAULT_RERANKER_MODEL, CrossEncoderReranker
+from backend.retrieval import (
+    DEFAULT_CANDIDATE_LIMIT,
+    DocumentSearch,
+    IndexedDocument,
+    SearchStrategy,
+)
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
@@ -54,6 +60,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
                     embedding_model,
                     prefix=os.getenv("QDRANT_COLLECTION_PREFIX", "technical_docs"),
                 ),
+                CrossEncoderReranker(
+                    model=os.getenv("RERANKER_MODEL", DEFAULT_RERANKER_MODEL),
+                    revision=os.getenv("RERANKER_REVISION") or None,
+                ),
             )
             yield
         finally:
@@ -74,6 +84,8 @@ class ChatResponse(BaseModel):
 class SearchRequest(BaseModel):
     query: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     limit: Annotated[int, Field(ge=1, le=50)] = 5
+    strategy: SearchStrategy = "dense"
+    candidate_limit: Annotated[int, Field(ge=1, le=100)] = DEFAULT_CANDIDATE_LIMIT
 
 
 def get_provider(request: Request) -> LLMProvider:
@@ -134,4 +146,9 @@ async def search_documents(
     request: SearchRequest,
     document_search: Annotated[DocumentSearch, Depends(get_document_search)],
 ) -> list[SearchHit]:
-    return await document_search.search(request.query, request.limit)
+    return await document_search.search(
+        request.query,
+        request.limit,
+        strategy=request.strategy,
+        candidate_limit=request.candidate_limit,
+    )

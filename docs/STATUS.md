@@ -2,7 +2,53 @@
 
 ## Current Phase
 
-Phase 2 — Document Ingestion and Dense Retrieval 已完成。Phase 3 尚未開始。
+Phase 3 — Hybrid Search, Reranking, and Evaluation 已完成。目前停在 Phase 3。
+
+## Phase 3 — Hybrid Search, Reranking, and Evaluation
+
+### Completed
+
+- `POST /search` 支援 Dense、BM25、Hybrid RRF 與 Hybrid + Cross-Encoder。原有請求預設使用 Dense。
+- BM25 保留英文技術識別字，中文使用單字和相鄰雙字。RRF 以 chunk ID 合併名次。Cross-Encoder 在本機 CPU 評分，`hybrid_rerank` 使用與 Hybrid 相同的融合候選。
+- 建立 24 道標註題，含 10 道關鍵字、10 道同義改寫和 4 道多來源題。報告輸出 K=1、3、5 的 Hit Rate、Recall、MRR 與每題排名。
+
+### Modified Files
+
+| 檔案 | 用途 |
+| --- | --- |
+| `backend/hybrid.py`、`backend/reranking.py` | BM25、RRF 與本機 Cross-Encoder |
+| `backend/main.py`、`backend/retrieval.py`、`backend/qdrant_store.py` | API 策略選擇、候選與來源讀取 |
+| `backend/evaluation.py`、`benchmarks/evaluate_retrieval.py`、`benchmarks/phase3-results.json` | 指標、可重跑的評估與實測結果 |
+| `datasets/phase3/`、`tests/test_hybrid.py` | 原創技術語料、標註題與回歸測試 |
+| `pyproject.toml`、`uv.lock`、`.env.example`、`README.md`、`docs/` | 選用的重排相依套件、模型設定、操作與學習紀錄 |
+
+### Commands and Verification
+
+- `uv sync --extra rerank` 安裝並鎖定重排相依套件。使用 Hugging Face 模型卡的模型，固定 revision `1427fd652930e4ba29e8149678df786c240d8825`，實測在本機 CPU 可以為文字對評分。
+- `uv run --locked --offline --extra rerank python -m pytest` 通過 43 項測試，另有 5 則既有的 PyMuPDF SWIG 匯入棄用警告。
+- 透過 FastAPI 的 ASGI 請求測試四個 `POST /search` 策略，實際連到本機 Ollama 與 Docker Qdrant。四個策略皆回傳 HTTP 200 和附引用的片段。
+- `uv run --locked --offline --extra rerank python -m benchmarks.evaluate_retrieval` 使用本機 Ollama 0.40.26、`qwen3-embedding:0.6b` 和 Qdrant 記憶體模式跑 24 題、11 份文件、20 個 chunks。每路最多取 8 個候選，RRF 後最多留 8 個供重排。已從報告中的排名重新驗算指標。 [JSON 報告](../benchmarks/phase3-results.json)
+
+### Strategy Comparison
+
+每欄依序為 Hit Rate、Recall、MRR。相關性依文件 ID 標註，按 chunk 排名，計算 Recall 時同一文件只計一次。
+
+| 策略 | @1 | @3 | @5 |
+| --- | --- | --- | --- |
+| Dense | 0.9583 / 0.8750 / 0.9583 | 1.0000 / 1.0000 / 0.9792 | 1.0000 / 1.0000 / 0.9792 |
+| BM25 | 1.0000 / 0.9167 / 1.0000 | 1.0000 / 0.9792 / 1.0000 | 1.0000 / 0.9792 / 1.0000 |
+| Hybrid | 1.0000 / 0.9167 / 1.0000 | 1.0000 / 0.9792 / 1.0000 | 1.0000 / 0.9792 / 1.0000 |
+| Hybrid + Reranking | 1.0000 / 0.9167 / 1.0000 | 1.0000 / 1.0000 / 1.0000 | 1.0000 / 1.0000 / 1.0000 |
+
+- q21 預期找到部署與備份兩份文件。RRF 的融合候選包含兩份，`deployment.md` 首次出現在第 6 名。重排把它移到第 2 名，讓該題 Recall@3 從 0.5 升到 1.0。Dense 在同一題也找齊兩份。
+- 其餘 23 題的 Recall@3 在 Hybrid 與重排後相同，兩策略的 Hit Rate@3 和 MRR@3 都持平。BM25 與 Hybrid 本次三個 K 的指標相同。
+- Phase 2 的五題基準沿用原紀錄。表中的 Dense 是在 Phase 3 的同一份 24 題語料上重跑的比較基準。
+
+### Decisions, Limitations, and Next Phase
+
+- BM25 每次從 Qdrant 讀取 payload 並計算語料統計，適合目前的小語料與既有索引。大語料須考慮獨立的倒排索引。重排配對最多 512 tokens，並保留融合名次作為同分順序。
+- 這次 24 題的融合候選已涵蓋所有標註來源，因此漏召回的邊界由固定候選測試驗證。樣本為小型原創技術語料，採文件級標註，足以檢查流程和逐題差異。模型下載快取位於本機暫存目錄。
+- 建議下一階段為 Phase 4，先說明 Vue 與後端 API 的整合，再接上文件上傳與結果顯示。
 
 ## Phase 2 — Document Ingestion and Dense Retrieval
 
@@ -155,4 +201,4 @@ Phase 0 沒有應用程式程式碼，驗證以文件、設定與目錄檢查為
 
 ## Last Updated
 
-2026-12-27
+2026-12-28

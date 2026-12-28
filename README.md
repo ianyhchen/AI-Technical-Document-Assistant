@@ -95,6 +95,29 @@ curl --fail-with-body http://127.0.0.1:8000/search \
 
 索引以 `QDRANT_COLLECTION_PREFIX` 和 Embedding 模型名稱識別。更換 Embedding 模型後，請用該模型重新匯入文件。若同名模型的內容版本改變，可以改用新的 collection prefix 後重建索引。Qdrant 的資料保存在 Compose 的具名 volume。
 
+## Hybrid Search 與重排
+
+`POST /search` 的 `strategy` 可選 `dense`（預設）、`bm25`、`hybrid` 或 `hybrid_rerank`。既有文件的 Qdrant payload 已有原文，BM25 直接讀取這些 chunks。混合策略用 `candidate_limit` 控制每路與融合後的候選深度，預設 20，至少會取到輸出的 `limit`。
+
+```sh
+uv sync --locked --extra rerank
+uv run --locked --extra rerank --env-file .env uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Cross-Encoder 在首次使用重排時載入到本機 CPU。預設模型由程式固定 revision，也可透過 `RERANKER_MODEL` 和 `RERANKER_REVISION` 選擇模型。API 欄位 `score` 使用所選策略的分數尺度。
+
+```sh
+curl --fail-with-body http://127.0.0.1:8000/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"如何確認服務已經準備好？","strategy":"hybrid_rerank","candidate_limit":8,"limit":3}'
+```
+
+Ollama 有 `qwen3-embedding:0.6b` 後，可以重跑 24 題評估。評估使用 Qdrant 記憶體模式和真實模型，報告包含候選排名、模型版本與三項指標。 [評估題目](datasets/phase3/queries.json) · [實測報告](benchmarks/phase3-results.json)
+
+```sh
+uv run --locked --extra rerank python -m benchmarks.evaluate_retrieval --output /tmp/phase3-results.json
+```
+
 ## 執行測試
 
 ```sh

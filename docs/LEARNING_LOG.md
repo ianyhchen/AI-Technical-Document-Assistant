@@ -6,10 +6,10 @@
 - [x] LLM Provider、FastAPI 和逾時處理（概念檢查）
 - [x] Embedding and Chunking（概念與實作）
 - [x] Dense Retrieval、Cosine Similarity 與 Qdrant（概念與實作）
-- [ ] Dense Retrieval and BM25
-- [ ] Hybrid Search and RRF
-- [ ] Cross-Encoder Reranking
-- [ ] Retrieval Evaluation
+- [x] Dense Retrieval and BM25
+- [x] Hybrid Search and RRF
+- [x] Cross-Encoder Reranking
+- [x] Retrieval Evaluation
 - [ ] Agent Loop and Tool Calling
 - [ ] OCR and Structured Extraction
 - [ ] Inference Benchmarking
@@ -54,6 +54,21 @@
 - **檢索指標**。Hit Rate@1 計算第一名來自相關文件的題目比例。Recall@3 為前三個 chunk 涵蓋的不同相關文件數除以標註文件數，再取各題平均。MRR@3 取前三名中第一個相關 chunk 的排名倒數，前三名皆未命中時記為 0，再取各題平均。雙來源題的實際排序是「備份、服務啟動、服務日誌」，後兩塊同屬一份文件，Recall 只計一次。
 - **Ollama 複習**。讀取逾時後重試可能重複觸發推論，並增加排隊或運算負載。若 `ollama ls` 列出模型但 `ollama ps` 為空，可用 `ollama run` 或 `POST /chat` 載入聊天模型，或用 `POST /search` 載入 Embedding 模型，再用 `ollama ps` 確認。
 
+### 2026-12-28 — Phase 3 Hybrid Search, Reranking, and Evaluation
+
+- **候選召回**。使用者正確指出，重排只會讀到已有的候選。若漏掉 D，先看 Dense 和 BM25 的榜單，再檢查 RRF 後是否被候選上限截掉。
+- **檢索與融合**。`bm25_search` 使用詞頻、稀有程度與片段長度打分。`reciprocal_rank_fusion` 只用名次，依 chunk ID 將兩路結果相加。測試用同一組排名與不同原始分數核對。
+- **重排**。`rerank_candidates` 把每個問題與候選配成一對，依 Cross-Encoder 的分數排序。測試核對模型只收到融合候選，以及分數數量錯誤會回報失敗。
+- **評估**。`metrics_at_k` 依文件 ID 判定相關。Recall 去除重複文件，MRR 用第一個相關 chunk 的原始排名。在 q21，重排把已在候選中的部署文件移到第 2 名，改變了 Recall。Hit Rate 和 MRR 在這題維持 1。 [測試與基準](STATUS.md#strategy-comparison)
+
+#### 重排與報告解讀
+
+- **Reranker 與 Cross-Encoder**。Reranker 負責重排檢索階段找到的片段。這個專案用 Cross-Encoder 執行重排，將問題與每個候選片段成對輸入模型，各自取得相關性分數。候選深度決定模型能看到哪些片段。
+- **四種策略的比較**。Dense 看向量的語意相似度，BM25 看查詢詞匹配，Hybrid 用 RRF 合併兩路名次。Hybrid + Reranking 在同一批融合候選上重排，因此可以比較重排造成的名次差異。
+- **報告欄位**。`settings` 記錄模型版本、切塊、候選深度、評估 K 與資料集規模。`documents` 把檔名對應到文件 ID，`chunks` 把 chunk ID 對應到檔名、文件 ID 和章節。`queries` 保存題型、問題、標註來源與各策略排序。`rerank_candidate_recall` 記錄重排前的融合候選已涵蓋多少標註文件。
+- **策略 → K → 指標**。`metrics.hybrid["3"].recall` 表示在 Hybrid 的排名裡，每題取前 3 個 chunks，以不同相關文件數計算 Recall，再對 24 題取平均。本次是 0.9792。`candidate_limit: 8` 則是每路檢索及融合後的候選上限。
+- **逐題核對**。q21 需要備份和部署兩份來源。Hybrid 中「服務日誌」在第 6 名，「服務啟動」在第 7 名，因此部署文件已進候選池，`rerank_candidate_recall` 是 1.0。重排把「服務啟動」提到第 2 名，讓 Recall@3 從 1/2 升到 2/2。備份始終排第 1，Hit 和倒數排名維持 1。這次依文件 ID 計分，若要衡量章節命中，可改標註 chunk ID。 [q21 JSON 紀錄](../benchmarks/phase3-results.json)
+
 ## Questions to Review
 
 - 預設的 `python3` 和 uv 從專案根目錄選出的 Python 為什麼可能不同？
@@ -64,6 +79,7 @@
 - 如果 `ollama ls` 列出了模型，但 `ollama ps` 是空的，要如何觸發模型載入？
 - 用另一個 Embedding 模型產生查詢向量時，為什麼需要重建文件索引？
 - Chunk Size 或 Overlap 調大時，對可檢索的上下文與重複結果有什麼影響？
+- q21 若在 RRF 後只保留三筆候選，重排還有機會把部署文件移進前三嗎？
 
 ## Important Decisions
 
