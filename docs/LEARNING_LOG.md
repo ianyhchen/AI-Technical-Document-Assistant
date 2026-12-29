@@ -10,8 +10,8 @@
 - [x] Hybrid Search and RRF
 - [x] Cross-Encoder Reranking
 - [x] Retrieval Evaluation
-- [ ] Agent Loop and Tool Calling
-- [ ] OCR and Structured Extraction
+- [x] Agent Loop and Tool Calling（概念確認與實作）
+- [ ] OCR and Structured Extraction（已實作 HTTP 日誌結構化擷取範例）
 - [ ] Inference Benchmarking
 - [x] Vue API Integration（實作與 Streaming 概念）
 
@@ -103,6 +103,20 @@
 - **新流程主要改善完整性**。固定新模型，離題維持 2/24，答齊由 15/24 增至 20/24。q22 改善後補上同一具名 volume，答齊切換 Embedding 模型後重啟容器的三個要點。
 - **離題和無明確回答要分開看**。舊模型改用新流程後，離題少一題，無明確回答增加三題。q03 從離題談停機變成只重述問題。這些是同一批題目的單次實測。 [四組結果、逐題評分與重跑指令](../benchmarks/phase4-answer-flow-comparison.md)
 
+### Phase 5 — Simple Agent 與結構化日誌擷取
+
+- **RAG 與 Agent**。Phase 4 由程式固定先搜尋。Phase 5 讓聊天 LLM 從後端提供的工具定義提議何時搜尋。Embedding 模型在 `search_documents` 內把查詢轉成向量，Qdrant 回傳片段，聊天 LLM 再用這些片段回答。
+- **Tool Calling 的責任**。模型回傳的是工具請求。後端在 `Agent.execute_tool()` 查允許清單並驗證參數。`limit: 100` 會成為一筆 `invalid_arguments`，搜尋不會執行。剩餘預算足夠時，模型可修正參數並再提出呼叫。
+- **Agent Loop 與終止條件**。`Agent.run()` 把工具觀察值附回對話，再向模型取得下一步。本機測試看到 Ollama 可在同一則回覆提出多個呼叫，因此後端依序處理，每個呼叫都計入總步數。步數上限控制反覆決策，總逾時限制模型和工具的等待時間。
+- **觀察與生成分工**。`analyze_log()` 用規則擷取 HTTP 狀態碼、方法、路徑和行號。實際混合任務在 3 步內同時用到兩個工具，答案引用部署文件的 `200` 就緒條件和日誌第 2、3 行的兩筆 `503`。只需要日誌時，實測在 2 步完成。模擬測試另外覆蓋未知工具、參數錯誤後修正、工具失敗、步數上限及逾時。 [驗證紀錄](STATUS.md#phase-5--simple-agent-與結構化日誌擷取)
+
+#### 串流、來源與 Agent 執行紀錄
+
+- **串流何時更新回答**。前端解碼完整的內容事件後，從第一段可顯示的正文開始追加到同一則回答。完成事件到達前若斷線，保留已顯示的文字並標示「回答未完成，連線已中斷」。在第一段正文前斷線則顯示錯誤。這是串流介面的設計，Phase 5 API 一次回傳完整 JSON。
+- **提供的來源與模型引用各能證明什麼**。「本次提供給模型的來源」列出實際傳給模型的片段。回答末尾的引用是模型為正文給出的來源指向，Phase 4 後端確認編號對應本次片段。語意是否有根據仍要對照原文，例如原文寫 `600` 而答成 `60` 時，引用編號仍可能有效。
+- **怎麼看 Agent 步數**。同一輪的第二個提案再扣 1 步，所有步驟共用整次 60 秒期限。最終回答也扣 1 步。本機混合任務的 `steps: 3` 包含兩次工具執行與一次最終回答。兩筆 `observations` 分別列出 `search_documents` 和 `analyze_log`，各自的 `status: "ok"` 和 `data` 可確認工具確實執行並回傳結果。 [curl 與 jq 試跑](../README.md#測試-agent)
+- **工具失敗後模型會看到什麼**。後端把工具名稱、狀態與簡短說明寫入 `role: "tool"` 訊息。執行失敗是 `tool_error`，參數驗證未過是 `invalid_arguments`。有剩餘預算時，模型可以修正參數、換工具，或用已取得的證據回答並交代限制。到達步數或時間上限時，API 回傳停止狀態與已取得的觀察值。
+
 ## Questions to Review
 
 - 預設的 `python3` 和 uv 從專案根目錄選出的 Python 為什麼可能不同？
@@ -116,6 +130,7 @@
 - q21 若在 RRF 後只保留三筆候選，重排還有機會把部署文件移進前三嗎？
 - 改用串流後，前端應在什麼時候開始更新回答？中途斷線時，如何顯示已收到的部分？
 - 「本次提供給模型的來源」和模型在回答中標註的引用，各能證明什麼？
+- 同一輪的第二個工具提案會消耗什麼預算？如果工具以錯誤結束，下一輪的模型會看到什麼？
 
 ## Important Decisions
 

@@ -136,6 +136,31 @@ npm run dev
 
 開啟 [本機前端](http://localhost:5173)。Chat 可匯入文件並顯示帶來源的回答，Evaluation 讀取 `GET /evaluation` 的 Phase 3 紀錄，Benchmark 顯示量測空狀態。建置與預覽方式見 [前端 README](frontend/README.md)。
 
+## 測試 Agent
+
+在專案根目錄執行。先啟動 Ollama、FastAPI 和 Qdrant，再開一個終端機匯入部署範例及送出任務。Agent 預設使用 `qwen3:4b-instruct-2507-q4_K_M`，可用 `OLLAMA_AGENT_MODEL` 指定其他支援 Tool Calling 的模型。 [啟動後端](#啟動後端) · [啟動 Qdrant 與下載 Embedding 模型](#匯入與搜尋文件)
+
+```sh
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+curl --fail-with-body http://127.0.0.1:8000/documents \
+  -F 'file=@datasets/phase2/deployment.md'
+
+python3 -c 'import json; from pathlib import Path; print(json.dumps({
+    "task": "根據部署文件，GET /health 回傳什麼才算就緒？附加日誌有達到嗎？請列出實際的狀態碼和筆數。",
+    "log_text": Path("datasets/phase5/api-health.txt").read_text()
+}))' | curl --fail-with-body http://127.0.0.1:8000/agent \
+  -H 'Content-Type: application/json' --data-binary @- \
+  -o /tmp/phase5-agent-response.json -w 'HTTP %{http_code}\n'
+
+jq '{status, steps, answer, observations: [.observations[] | {step, tool, status}]}' \
+  /tmp/phase5-agent-response.json
+```
+
+- 兩工具都成功時，`observations` 會分別有 `search_documents` 與 `analyze_log`，兩筆 `status` 都是 `ok`。執行 `jq '.observations[] | {step, tool, status, message, data}' /tmp/phase5-agent-response.json` 可檢查文件原文和日誌行號。實測文件的就緒條件為 `200`，日誌第 2、3 行各回 `503`。 [合成日誌](datasets/phase5/api-health.txt)
+- `answer` 是最終回答，`observations` 是工具結果或錯誤。每次 Agent 執行共 60 秒、最多 4 步。第一個工具提案共用該次模型呼叫的一步，同一輪的後續提案各扣一步並依序執行，最終回答也計一步。
+- 本例的 `steps: 3` 對應搜尋文件、分析日誌與最終回答。最後一步的文字出現在 `answer`，前兩步的工具資料則出現在 `observations`。
+- `completed` 表示模型已回覆。`max_steps` 以 HTTP `200` 回傳已取得的觀察值，`timeout` 以 HTTP `504` 回傳。這兩種停止情況的 `answer` 都是 `null`。未知工具、無效參數、日誌缺失與工具執行失敗會留下觀察值，模型可在剩餘預算內調整。
+
 ## 執行測試
 
 ```sh

@@ -2,7 +2,39 @@
 
 ## Current Phase
 
-Phase 4 — Minimal Vue UI 已完成。目前停在 Phase 4。
+Phase 5 — Simple Agent 與結構化日誌擷取已完成。目前停在 Phase 5。
+
+## Phase 5 — Simple Agent 與結構化日誌擷取
+
+### Completed
+
+- `POST /agent` 透過 Ollama Tool Calling 接收模型提案。後端只派送已註冊的兩個唯讀工具，並在執行前驗證參數。模型收到觀察值後可提出下一步或給出答案。
+- `search_documents` 重用現有 Dense 檢索，保留來源片段與引用。`analyze_log` 擷取請求附帶的 Uvicorn 或簡式 HTTP access log，回傳狀態碼統計、方法、路徑與原始行號。這是 Phase 5 的結構化擷取範例。
+- 預設最多 4 步、整次 60 秒。驗證失敗的提案也扣步數。同一輪收到多個提案時依序驗證、執行並個別扣步數。超過期限回傳 `504`，到達步數上限回傳 `max_steps`，兩者都可取得已完成的觀察值。
+
+### Modified Files
+
+| 檔案 | 用途 |
+| --- | --- |
+| `backend/agent.py` | Agent Loop、工具允許清單、參數驗證及日誌規則擷取 |
+| `backend/provider.py`、`backend/ollama.py`、`backend/main.py` | Tool Calling 介面、Ollama 傳輸與 FastAPI 路由 |
+| `tests/test_agent.py`、`datasets/phase5/api-health.txt` | 工具與停止條件的測試，以及合成 HTTP 日誌 |
+| `.env.example`、`README.md`、`backend/README.md` | Agent 模型設定與 API 操作範例 |
+
+### Commands and Verification
+
+| 指令或檢查 | 結果 |
+| --- | --- |
+| `.venv/bin/python -m pytest -q` | 67 項通過，另有 5 則既有的 PyMuPDF SWIG 匯入棄用警告。涵蓋工具成功、未知工具、無效參數後修正、工具執行失敗、批次提案、步數限制、模型或工具逾時，以及格式異常的模型回覆。 |
+| `git diff --check`、`.venv/bin/python -m compileall -q backend tests` | 通過。 |
+| 本機 `/api/version`、`/api/show`，搭配 ASGI `POST /documents` 和 `POST /agent` | Ollama 0.40.26 上確認 `qwen3:4b-instruct-2507-q4_K_M` 支援工具呼叫，模型 digest 為 `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`。用 `qwen3-embedding:0.6b` 將部署範例匯入 Qdrant 記憶體索引。兩個混合任務各用 3 步，回答文件要求 `200`，範例日誌第 2、3 行各有一筆 `503`。只問日誌的任務用 2 步，僅呼叫日誌工具。 [可重跑的 API 範例](../README.md#測試-agent) |
+| 以 `curl` 上傳部署文件並呼叫 Agent，再用 `jq` 檢查回覆 | 連線到暫時啟動的本機 Uvicorn，用真實 Ollama 與隔離的 Qdrant 記憶體索引重跑。回傳 HTTP `200`、`completed`、`steps: 3`，第 1 步 `search_documents` 和第 2 步 `analyze_log` 均為 `ok`，各自回傳文件就緒條件與日誌第 2、3 行的兩筆 `503`。 [手動測試指令](../README.md#測試-agent) |
+
+### Decisions, Limitations, and Next Phase
+
+- 首輪本機測試觀察到模型會在同一則回覆提出兩個呼叫。改成依序驗證與執行，仍依總步數截停。重測確認文件與日誌兩項結果都傳回模型。
+- 日誌擷取支援帶 HTTP 方法、路徑與狀態碼的 access log 格式，最多回傳 20 筆範例行，狀態碼統計涵蓋全部符合格式的行。Agent 的答案品質仍取決於工具選擇、證據和模型生成。
+- Phase 6 從 TTFT、TPOT、throughput 和記憶體用量的知識關卡開始。
 
 ## Phase 4 — Minimal Vue UI
 

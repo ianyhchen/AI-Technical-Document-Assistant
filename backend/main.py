@@ -6,15 +6,17 @@ from pathlib import Path
 from typing import Annotated
 
 import httpx
-from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from qdrant_client import AsyncQdrantClient
 
+from backend.agent import MAX_LOG_CHARS, Agent, AgentResult
 from backend.documents import InvalidDocument, TooManyChunks, UnsupportedDocument
 from backend.ollama import (
     DEFAULT_DOCUMENT_MODEL,
     DEFAULT_EMBEDDING_MODEL,
+    OllamaAgentProvider,
     OllamaDocumentProvider,
     OllamaEmbedder,
     OllamaProvider,
@@ -78,6 +80,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
                     revision=os.getenv("RERANKER_REVISION") or None,
                 ),
             )
+            app.state.agent = Agent(
+                OllamaAgentProvider(client, model=os.getenv("OLLAMA_AGENT_MODEL", DEFAULT_DOCUMENT_MODEL)),
+                app.state.document_search,
+            )
             yield
         finally:
             await qdrant.close()
@@ -102,6 +108,13 @@ class DocumentAnswerRequest(BaseModel):
     ]
 
 
+class AgentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    task: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2_000)]
+    log_text: Annotated[str, StringConstraints(max_length=MAX_LOG_CHARS)] | None = None
+
+
 class SearchRequest(BaseModel):
     query: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     limit: Annotated[int, Field(ge=1, le=50)] = 5
@@ -119,6 +132,10 @@ def get_document_provider(request: Request) -> DocumentAnswerProvider:
 
 def get_document_search(request: Request) -> DocumentSearch:
     return request.app.state.document_search
+
+
+def get_agent(request: Request) -> Agent:
+    return request.app.state.agent
 
 
 @app.exception_handler(ProviderTimeout)
@@ -159,6 +176,16 @@ async def answer_document(
     provider: Annotated[DocumentAnswerProvider, Depends(get_document_provider)],
 ) -> DocumentAnswer:
     return await provider.answer(request.question, request.excerpts)
+
+
+@app.post("/agent", responses={504: {"model": AgentResult}})
+async def run_agent(
+    request: AgentRequest, response: Response, agent: Annotated[Agent, Depends(get_agent)]
+) -> AgentResult:
+    result = await agent.run(request.task, request.log_text)
+    if result.status == "timeout":
+        response.status_code = 504
+    return result
 
 
 @app.post("/documents")

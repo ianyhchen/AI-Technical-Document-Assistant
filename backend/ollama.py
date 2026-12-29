@@ -2,9 +2,10 @@ from math import isfinite
 from typing import Annotated
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints, TypeAdapter
 
 from backend.provider import (
+    AgentMessage,
     DocumentAnswer,
     ProviderResponseError,
     ProviderTimeout,
@@ -126,6 +127,36 @@ class OllamaDocumentProvider:
         if not paragraphs:
             paragraphs.append("目前提供的資料不足以回答這個問題。")
         return DocumentAnswer(answer="\n\n".join(paragraphs), citation_numbers=list(cited))
+
+
+class OllamaAgentProvider:
+    def __init__(self, client: httpx.AsyncClient, model: str) -> None:
+        self.client = client
+        self.model = model
+
+    async def next_message(
+        self, messages: list[AgentMessage], tools: list[dict[str, JsonValue]]
+    ) -> AgentMessage:
+        response = await _post(
+            self.client,
+            "/api/chat",
+            {
+                "model": self.model,
+                "messages": [message.model_dump(mode="json", exclude_none=True) for message in messages],
+                "tools": tools,
+                "stream": False,
+                "think": False,
+                "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 512},
+            },
+            "The configured Ollama agent model is unavailable.",
+        )
+        try:
+            message = AgentMessage.model_validate(response.json()["message"])
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ProviderResponseError("Ollama returned an invalid agent response.") from exc
+        if message.role != "assistant" or (not message.tool_calls and not message.content.strip()):
+            raise ProviderResponseError("Ollama returned an invalid agent response.")
+        return message
 
 
 class OllamaEmbedder:
