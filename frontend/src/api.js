@@ -48,22 +48,10 @@ export async function searchDocuments(query) {
 }
 
 export function generateAnswer(question, sources) {
-  const passages = sources
-    .map((source, index) => {
-      const text = source.text.replace(/^#{1,6}[ \t]+.*$/gm, '')
-        .replaceAll('`', '')
-        .replace(/\s+/g, ' ')
-        .trim()
-      return `[${index + 1}] ${text || source.text}`
-    })
-    .join('\n')
-  const message = [
-    'Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.',
-    `Excerpts:\n${passages}`,
-    `問題：${question}`,
-    '回答：',
-  ].join('\n\n')
-  return postJson('/chat', { message })
+  return postJson('/document-answer', {
+    question,
+    excerpts: sources.map(source => source.text),
+  })
 }
 
 export function loadEvaluation() {

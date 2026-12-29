@@ -120,7 +120,13 @@ uv run --locked --extra rerank python -m benchmarks.evaluate_retrieval --output 
 
 ## 啟動 Vue 前端
 
-保持 FastAPI、Ollama 與 Qdrant 執行。在另一個終端機，從專案根目錄執行：
+在 Ollama 下載文件問答的預設模型，再啟動 FastAPI 與 Qdrant。`OLLAMA_DOCUMENT_MODEL` 可設定文件問答的模型，`OLLAMA_MODEL` 仍用於一般 `/chat`。
+
+```sh
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+```
+
+在另一個終端機，從專案根目錄執行：
 
 ```sh
 cd frontend

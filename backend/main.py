@@ -12,8 +12,16 @@ from pydantic import BaseModel, Field, StringConstraints
 from qdrant_client import AsyncQdrantClient
 
 from backend.documents import InvalidDocument, TooManyChunks, UnsupportedDocument
-from backend.ollama import DEFAULT_EMBEDDING_MODEL, OllamaEmbedder, OllamaProvider
+from backend.ollama import (
+    DEFAULT_DOCUMENT_MODEL,
+    DEFAULT_EMBEDDING_MODEL,
+    OllamaDocumentProvider,
+    OllamaEmbedder,
+    OllamaProvider,
+)
 from backend.provider import (
+    DocumentAnswer,
+    DocumentAnswerProvider,
     LLMProvider,
     ProviderResponseError,
     ProviderTimeout,
@@ -46,6 +54,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     ) as client:
         app.state.provider = OllamaProvider(
             client, model=os.getenv("OLLAMA_MODEL", "qwen2.5:0.5b")
+        )
+        app.state.document_provider = OllamaDocumentProvider(
+            client, model=os.getenv("OLLAMA_DOCUMENT_MODEL", DEFAULT_DOCUMENT_MODEL)
         )
         embedding_model = os.getenv("OLLAMA_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
         qdrant = AsyncQdrantClient(
@@ -83,6 +94,14 @@ class ChatResponse(BaseModel):
     answer: str
 
 
+class DocumentAnswerRequest(BaseModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+    excerpts: Annotated[
+        list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]],
+        Field(min_length=1, max_length=3),
+    ]
+
+
 class SearchRequest(BaseModel):
     query: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     limit: Annotated[int, Field(ge=1, le=50)] = 5
@@ -92,6 +111,10 @@ class SearchRequest(BaseModel):
 
 def get_provider(request: Request) -> LLMProvider:
     return request.app.state.provider
+
+
+def get_document_provider(request: Request) -> DocumentAnswerProvider:
+    return request.app.state.document_provider
 
 
 def get_document_search(request: Request) -> DocumentSearch:
@@ -128,6 +151,14 @@ async def chat(
     request: ChatRequest, provider: Annotated[LLMProvider, Depends(get_provider)]
 ) -> ChatResponse:
     return ChatResponse(answer=await provider.chat(request.message))
+
+
+@app.post("/document-answer")
+async def answer_document(
+    request: DocumentAnswerRequest,
+    provider: Annotated[DocumentAnswerProvider, Depends(get_document_provider)],
+) -> DocumentAnswer:
+    return await provider.answer(request.question, request.excerpts)
 
 
 @app.post("/documents")

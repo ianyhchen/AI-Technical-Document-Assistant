@@ -1,0 +1,89 @@
+{
+  "q01": [
+    {"point":"用 ollama ls 確認指定模型是否已下載。","evidence":"models.md › 模型缺失"},
+    {"point":"比對 .env 的 OLLAMA_MODEL 與已下載模型的名稱或標籤。","evidence":"models.md › 模型缺失"}
+  ],
+  "q02": [
+    {"point":"ollama ls 列出已下載的模型。","evidence":"models.md › 模型載入狀態"},
+    {"point":"ollama ps 列出目前載入或執行中的模型。","evidence":"models.md › 模型載入狀態"}
+  ],
+  "q03": [
+    {"point":"逾時後重送可能讓上游為同一個問題執行兩次推論。","evidence":"http.md › HTTPX 逾時"}
+  ],
+  "q04": [
+    {"point":"ProviderTimeout 映射為 HTTP 504。","evidence":"http.md › API 錯誤映射"}
+  ],
+  "q05": [
+    {"point":"可以從 points/scroll 回傳的 payload 取得 filename 和 chunk_id。","evidence":"qdrant.md › Point 與來源"}
+  ],
+  "q06": [
+    {"point":"Qdrant 可從原本的 Compose 具名 volume 讀回既有索引。","evidence":"qdrant.md › 持久化資料"}
+  ],
+  "q07": [
+    {"point":"即使維度相同，新舊模型的向量空間仍可能不同。","evidence":"embedding.md › 更換向量模型"},
+    {"point":"需要以新模型重新向量化或重新匯入原始文件。","evidence":"embedding.md › 更換向量模型"}
+  ],
+  "q08": [
+    {"point":"向 POST /api/embed 送出一筆包含多段文字的請求。","evidence":"embedding.md › 批次向量化"}
+  ],
+  "q09": [
+    {"point":"先對掃描 PDF 做 OCR，取得可擷取的文字。","evidence":"ingestion.md › PDF 匯入"}
+  ],
+  "q10": [
+    {"point":"預設 chunk size 是 600 字元。","evidence":"ingestion.md › 切塊與重疊"},
+    {"point":"預設 overlap 是 80 字元。","evidence":"ingestion.md › 切塊與重疊"}
+  ],
+  "q11": [
+    {"point":"重排模型只能替現有候選評分，無法補回一開始漏掉的片段。","evidence":"retrieval.md › 重排"}
+  ],
+  "q12": [
+    {"point":"RRF 使用同一片段在 Dense 與 BM25 榜單的名次。","evidence":"retrieval.md › 融合與候選"},
+    {"point":"將各榜單的名次貢獻相加後排序，得到共同榜單。","evidence":"retrieval.md › 融合與候選"}
+  ],
+  "q13": [
+    {"point":"確認 OrbStack 已啟動。","evidence":"containers.md › Docker 模式"},
+    {"point":"核對 docker context 是否指向正確環境。","evidence":"containers.md › Docker 模式"}
+  ],
+  "q14": [
+    {"point":"用 --port 指定另一個可用的埠，例如 --port 8001，再啟動另一個 Uvicorn。","evidence":"containers.md › 本機埠佔用"}
+  ],
+  "q15": [
+    {"point":"第一個相關結果排第二名，該題貢獻 1/2，也就是 0.5。","evidence":"evaluation.md › 出現位置"}
+  ],
+  "q16": [
+    {"point":"同一篇文件的兩個片段，在文件級 Recall 裡只算一份文件。","evidence":"evaluation.md › 召回量"}
+  ],
+  "q17": [
+    {"point":"GET /health 回傳 HTTP 200 表示 API 已就緒。","evidence":"deployment.md › 服務啟動"}
+  ],
+  "q18": [
+    {"point":"在 docker compose logs 命令加上 -f，持續追蹤新增的後端日誌。","evidence":"deployment.md › 服務日誌"}
+  ],
+  "q19": [
+    {"point":"每天凌晨兩點建立資料庫快照。","evidence":"backups.txt"},
+    {"point":"備份保留最近七天。","evidence":"backups.txt"}
+  ],
+  "q20": [
+    {"point":"在外部連線時先開啟 VPN。","evidence":"network.md › VPN 連線"},
+    {"point":"輸入公司帳號。","evidence":"network.md › VPN 連線"},
+    {"point":"完成雙因素驗證。","evidence":"network.md › VPN 連線"}
+  ],
+  "q21": [
+    {"point":"請求 GET /health，回傳 HTTP 200 表示 API 已就緒。","evidence":"deployment.md › 服務啟動"},
+    {"point":"將備份還原到測試環境，以確認備份可用。","evidence":"backups.txt"}
+  ],
+  "q22": [
+    {"point":"換 Embedding 模型時建立新 collection。","evidence":"embedding.md › 更換向量模型"},
+    {"point":"用新模型重新向量化並匯入文件。","evidence":"embedding.md › 更換向量模型"},
+    {"point":"Qdrant 容器重啟時繼續使用同一個具名 volume。","evidence":"qdrant.md › 持久化資料"}
+  ],
+  "q23": [
+    {"point":"503 搭配 model is unavailable 可用來排查指定模型缺失。","evidence":"models.md › 模型缺失"},
+    {"point":"用 ollama ls 檢查已下載模型，並和 OLLAMA_MODEL 的標籤比對。","evidence":"models.md › 模型缺失"},
+    {"point":"讀取上游逾時為 ProviderTimeout，回傳 504。","evidence":"http.md › API 錯誤映射"}
+  ],
+  "q24": [
+    {"point":"逐頁擷取 PDF 文字時保留原始頁碼。","evidence":"ingestion.md › PDF 匯入"},
+    {"point":"檢查 Qdrant payload 的 page 欄位，例如用 points/scroll、Dashboard 或搜尋回傳的來源欄位。","evidence":"qdrant.md › Point 與來源"}
+  ]
+}

@@ -5,8 +5,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from backend.main import app, get_provider
-from backend.provider import ProviderResponseError, ProviderTimeout, ProviderUnavailable
+from backend.main import app, get_document_provider, get_provider
+from backend.provider import DocumentAnswer, ProviderResponseError, ProviderTimeout, ProviderUnavailable
 
 pytestmark = pytest.mark.anyio
 
@@ -74,6 +74,30 @@ async def test_chat_returns_provider_answer(api: tuple[httpx.AsyncClient, FakePr
     assert response.status_code == 200
     assert response.json() == {"answer": "A model answer."}
     assert provider.messages == ["Hello"]
+
+
+async def test_document_answer_returns_text_and_citations_separately(
+    api: tuple[httpx.AsyncClient, FakeProvider],
+) -> None:
+    client, _ = api
+
+    class FakeDocumentProvider:
+        async def answer(self, question: str, excerpts: list[str]) -> DocumentAnswer:
+            assert question == "如何查狀態？"
+            assert excerpts == ["請求 GET /health"]
+            return DocumentAnswer(answer="請求 GET /health。", citation_numbers=[1])
+
+    app.dependency_overrides[get_document_provider] = FakeDocumentProvider
+    try:
+        result = await client.post(
+            "/document-answer", json={"question": "如何查狀態？", "excerpts": ["請求 GET /health"]}
+        )
+        assert result.status_code == 200
+        assert result.json() == {"answer": "請求 GET /health。", "citation_numbers": [1]}
+        empty = await client.post("/document-answer", json={"question": "問題", "excerpts": []})
+        assert empty.status_code == 422
+    finally:
+        app.dependency_overrides.pop(get_document_provider)
 
 
 @pytest.mark.parametrize("payload", [{}, {"message": "  "}, {"message": 123}])

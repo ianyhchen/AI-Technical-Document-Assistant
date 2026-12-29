@@ -39,9 +39,26 @@ Phase 4 — Minimal Vue UI 已完成。目前停在 Phase 4。
 - 用「如何確保服務上線？」重現模型逐段照抄。原本的 Dense 前三名包含服務啟動（0.544）、備份（0.383）及服務日誌（0.376）。前端現在保留第一名，附加片段需達 cosine 0.40 才送進模型。以 Phase 3 的 24 題重跑，傳給模型的候選總數從 72 減到 66，文件級 Recall@3 仍為 1.0000。這個門檻以目前的小型語料與 Embedding 模型核對。
 - 回答正文和末尾引用由介面分開呈現。`frontend/src/answer.js` 辨識並去重有效的模型引用，保留程式碼中的括號，遇到完整照抄多段原文時提示使用者查看來源。模型只收到一段資料且未標註引用時，畫面會明確標示本次提供的來源。重測部署題時，兩次模型回覆都聚焦於啟動服務，但具體步驟仍有省略。驗證了帶引用與漏標引用兩種實際回覆。
 
+### RAG 回答品質實測
+
+- 沿用 Phase 3 的 24 題，先對照文件標註 39 個必答要點，再以目前的前端問答程式和本機 Ollama 生成一次。使用隔離的 Qdrant 記憶體索引。實跑指令為 `uv run --locked --offline --no-sync --env-file .env node benchmarks/evaluate_answers.mjs`。
+- 每題的標註證據都出現在實際送給模型的片段中。Codex 逐題核對顯示正文後，相關性通過 9/24，來源支持度通過 13/22，完整答覆 9/24。必答要點涵蓋 17/39。結果是單次本機生成的測量。 [逐題報告及離題、漏答案例](../benchmarks/phase4-answer-evaluation.md)
+
+### RAG 回答改善
+
+- Vue 保留同一組 Dense 檢索及篩選流程，改用 `POST /document-answer` 和本機 `qwen3:4b-instruct-2507-q4_K_M`。模型按子問題回答，對每個要點回傳引用編號。後端驗證 JSON 結構及來源範圍，前端保留 OpenCC 與末尾引用。
+- 實測刻意分開評估格式與內容。第一輪觀察到 `missing` 欄位引發錯誤的資料不足回覆，移除後重跑整批。已確認兩次提供給模型的 66 個片段完全一致。切題由 9/24 升為 22/24，來源支持由 13/22 升為 22/24，完整由 9/24 升為 20/24，要點覆蓋由 17/39 升到 35/39。q10 仍有數字錯誤，q23 仍有條件過度概括。 [逐題比較](../benchmarks/phase4-answer-improvement.md)
+- 執行 `ollama pull qwen3:4b-instruct-2507-q4_K_M`、`uv run --locked --offline --no-sync --env-file .env node benchmarks/evaluate_answers.mjs benchmarks/phase4-answer-improved-run.json`、`npm run build` 與 pytest。51 項測試通過，另有 5 則既有 PyMuPDF 警告。瀏覽器驗證上傳、繁體轉換、末尾引用與 Empty、Error。模型下載約 2.5 GB。
+
+### 模型與生成流程四組對照
+
+- 固定 24 題、66 個檢索片段、順序與評分標準，將兩個模型各搭配新舊流程生成一次。執行 `uv run --locked --offline --no-sync python -m benchmarks.compare_answer_flows benchmarks/phase4-answer-flow-run.json`。在本機 Ollama 0.40.26 成功生成 96 筆，兩個模型的 digest 與前次一致。
+- 舊模型在舊、新流程分別有 13、12 題離題，新模型在兩套流程都只有 2 題。固定新模型，新流程讓答齊的題數從 15 增至 20，總要點覆蓋從 28/39 增至 35/39。每組每題是單次生成，評分由 Codex 依相同規則逐題核對。
+- 新增對照重跑程式、原始紀錄與逐題報告。前後兩個回答呈現程式已用歷史紀錄驗證 48 筆正文和引用，`.venv/bin/python -m pytest -q` 通過 51 項，另有 5 則既有 PyMuPDF 警告。 [對照報告](../benchmarks/phase4-answer-flow-comparison.md)
+
 ### Decisions, Limitations, and Next Phase
 
-- Vue 先呼叫既有 `/search`，再將最多三個片段連同問題送到 `/chat`。回答使用單次完整 JSON，來源清單代表模型實際收到的片段。
+- Vue 先呼叫既有 `/search`，再將最多三個片段連同問題送到 `/document-answer`。回答使用單次完整 JSON，來源清單代表模型實際收到的片段。
 - 開發和 preview 使用 Vite proxy。獨立靜態部署須配置相同的轉送路由。Evaluation 顯示已存報告；Benchmark 頁面目前提供空狀態。
 - 建議下一階段為 Phase 5，先過 Agent loop 和 Tool Calling 的知識關卡。
 

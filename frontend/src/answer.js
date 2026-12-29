@@ -21,7 +21,7 @@ function repeatsExcerpts(text, sources) {
   })
 }
 
-export async function presentAnswer(answer, sources) {
+export async function presentAnswer(answer, sources, citationNumbers) {
   if (!toTraditionalChinese) {
     const { default: OpenCC } = await import('opencc-js/cn2t')
     toTraditionalChinese = OpenCC.Converter({ from: 'cn', to: 'tw' })
@@ -32,18 +32,10 @@ export async function presentAnswer(answer, sources) {
 
   const heading = citationHeading.exec(text)
   const body = heading ? text.slice(0, heading.index) : text
-  const numbers = new Set()
-  const removeCitation = (_, group) => {
-    const valid = group.split(/[,，、]/).map(Number).filter((n) => n >= 1 && n <= sources.length)
-    for (const n of valid) numbers.add(n)
-    return ''
-  }
   const prose = body.split(/(```[\s\S]*?```|`[^\n`]+`)/g)
-    .map((part, index) => index % 2 ? part : part.replace(citation, removeCitation))
+    .map((part, index) => index % 2 ? part : part.replace(citation, ''))
     .join('')
     .replace(/[ \t]+$/gm, '')
     .trim()
-  if (heading) text.slice(heading.index + heading[0].length).replace(citation, removeCitation)
-
-  return { text: prose, citedSources: prose ? [...numbers] : [] }
+  return { text: prose, citedSources: prose ? citationNumbers : [] }
 }

@@ -1,0 +1,1122 @@
+{
+  "settings": {
+    "recorded_at": "2026-12-29T13:08:56.430Z",
+    "app_commit": "4286cbc9f4c6ab0d98721aa5d83bc3f844ce37f3",
+    "ollama_version": "0.40.26",
+    "chat_model": "qwen2.5:0.5b",
+    "chat_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "embedding_model": "qwen3-embedding:0.6b",
+    "embedding_digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "vector_store": "Qdrant client local (memory), cosine",
+    "document_count": 11,
+    "chunk_count": 20,
+    "runs_per_question": 1
+  },
+  "documents": {
+    "backups.txt": "1d64f4e14c3e9c639d3754b94c8eb41b679ef9bae736195215ade8d238162e6c",
+    "deployment.md": "6914fb7674b3c71b599149f1b89b7465c420e08171ec7f3a5349bf0e7d23e36e",
+    "network.md": "ef5a10cadc58ae2736051a206fc93b53a3ea9ca64f431b05c88f318d6876451d",
+    "containers.md": "854ae421b5cc170b25aa98e5339c7f35af92512e2e597bcbd8f123ca0dd35895",
+    "embedding.md": "cad8fd897ac27d5b6b7dca6eb759e37eb249a6735816e2e7c66081f39bd192e7",
+    "evaluation.md": "7828d1f9156e21b0a60027acb0177755f54e3045d4e25a0be23637b0de535493",
+    "http.md": "e5a7449b618e31a023c7193e0613bcb7f4f7c769be40fb0a7791c58050461060",
+    "ingestion.md": "95ef6e83cb577d60904bf4a3bcc3fc2711be8469fa9943d01970b8d2be2c0cbf",
+    "models.md": "15597412d105553b97a1f83c7d0b16c608fd90924907b02d0f26c4af4ffbb8c5",
+    "qdrant.md": "5df1fd2e55990dd3e59833f2e28c8fa72ab78d8761eb0630b97311a8b8fb4d46",
+    "retrieval.md": "990607f761bde05b948bbb4e3ae600364d8c2a69a03c6cd9f80da235064eb0c6"
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "model is unavailable 時 OLLAMA_MODEL 要怎麼檢查？",
+      "retrieved": [
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.8310324201651235
+        },
+        {
+          "chunk_id": "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "citation": "models.md › 模型載入狀態",
+          "score": 0.7436561469164844
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.6183166796911287
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.8310324201651235,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        },
+        {
+          "chunk_id": "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "citation": "models.md › 模型載入狀態",
+          "score": 0.7436561469164844,
+          "text": "## 模型載入狀態\n`ollama ls` 列出已下載至磁碟的模型，`ollama ps` 列出正在執行或暫留在記憶體的模型。用 `ollama run` 送一筆問題即可觸發聊天模型載入。"
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.6183166796911287,
+          "text": "## 批次向量化\nOLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n[2] ollama ls 列出已下載至磁碟的模型，ollama ps 列出正在執行或暫留在記憶體的模型。用 ollama run 送一筆問題即可觸發聊天模型載入。\n[3] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n\n問題：model is unavailable 時 OLLAMA_MODEL 要怎麼檢查？\n\n回答：",
+      "raw_answer": "model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，如果缺少時執行 ollama pull。",
+      "displayed_answer": "model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，如果缺少時執行 ollama pull。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q02",
+      "question": "ollama ls 和 ollama ps 的輸出各代表什麼？",
+      "retrieved": [
+        {
+          "chunk_id": "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "citation": "models.md › 模型載入狀態",
+          "score": 0.66502775054857
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.5860492378856967
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.5655552861733475
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "864f4cca-b78e-5d16-9fd2-22c852cacab6",
+          "citation": "models.md › 模型載入狀態",
+          "score": 0.66502775054857,
+          "text": "## 模型載入狀態\n`ollama ls` 列出已下載至磁碟的模型，`ollama ps` 列出正在執行或暫留在記憶體的模型。用 `ollama run` 送一筆問題即可觸發聊天模型載入。"
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.5860492378856967,
+          "text": "## 批次向量化\nOLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。"
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.5655552861733475,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] ollama ls 列出已下載至磁碟的模型，ollama ps 列出正在執行或暫留在記憶體的模型。用 ollama run 送一筆問題即可觸發聊天模型載入。\n[2] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n[3] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n\n問題：ollama ls 和 ollama ps 的輸出各代表什麼？\n\n回答：",
+      "raw_answer": "源：[1] 480801842135591944 480801842135591944\n源：[2] 1 1\n源：[3] 503 503",
+      "displayed_answer": "源： 480801842135591944 480801842135591944\n源： 1 1\n源： 503 503",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "上游可能已經在算答案，我這邊等不到回覆就再送會有什麼風險？",
+      "retrieved": [
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.5256249610793249
+        },
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.47096025816544973
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.4164311639007256
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.5256249610793249,
+          "text": "## HTTPX 逾時\n連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。"
+        },
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.47096025816544973,
+          "text": "## API 錯誤映射\nProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。"
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.4164311639007256,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。\n[2] ProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。\n[3] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n\n問題：上游可能已經在算答案，我這邊等不到回覆就再送會有什麼風險？\n\n回答：",
+      "raw_answer": "上游可能會在等不到回覆就直接回傳 `503` 並標記模型不可用，這時建議先用 `ollama ls` 確認模型是否已下載，並對 `.env` 文件中的 `OLLAMA_MODEL` 設置進行檢查，以避免模型無法更新或存在問題。如果模型標籤不正確或不存在，則可能會導致在等待回覆時發生問題，最終可能導致模型的不可用。\n\n在這段話中，上游的 `503` 傻詐號 (`503`) 代表等待上游超時，可能會導致服務執行兩次推論，因為模型可能會在等待回覆時出現問題，導致服務執行兩次推論。因此，建議在遇到這種情況時，先使用 `ollama ls` 確認模型是否已下載，並對 `.env` 文件進行檢查，以避免模型的不可用。",
+      "displayed_answer": "上游可能會在等不到回覆就直接回傳 `503` 並標記模型不可用，這時建議先用 `ollama ls` 確認模型是否已下載，並對 `.env` 文件中的 `OLLAMA_MODEL` 設置進行檢查，以避免模型無法更新或存在問題。如果模型標籤不正確或不存在，則可能會導致在等待回覆時發生問題，最終可能導致模型的不可用。\n\n在這段話中，上游的 `503` 傻詐號 (`503`) 代表等待上游超時，可能會導致服務執行兩次推論，因為模型可能會在等待回覆時出現問題，導致服務執行兩次推論。因此，建議在遇到這種情況時，先使用 `ollama ls` 確認模型是否已下載，並對 `.env` 文件進行檢查，以避免模型的不可用。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q04",
+      "question": "ProviderTimeout 會映射成哪個 HTTP 狀態碼？",
+      "retrieved": [
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.7994148183293825
+        },
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.5835756763758047
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.39703145159579784
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.7994148183293825,
+          "text": "## API 錯誤映射\nProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。"
+        },
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.5835756763758047,
+          "text": "## HTTPX 逾時\n連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] ProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。\n[2] 連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。\n\n問題：ProviderTimeout 會映射成哪個 HTTP 狀態碼？\n\n回答：",
+      "raw_answer": "ProviderTimeout 明確映射成 HTTP 504 状态碼。\n\n出处：[1]",
+      "displayed_answer": "ProviderTimeout 明確映射成 HTTP 504 狀態碼。\n\n出處：",
+      "model_citation_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "Qdrant points/scroll 可以找到 filename 和 chunk_id 嗎？",
+      "retrieved": [
+        {
+          "chunk_id": "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "citation": "qdrant.md › Point 與來源",
+          "score": 0.7724367156380479
+        },
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.5639624546814178
+        },
+        {
+          "chunk_id": "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "citation": "ingestion.md › PDF 匯入",
+          "score": 0.43699623248858727
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "citation": "qdrant.md › Point 與來源",
+          "score": 0.7724367156380479,
+          "text": "## Point 與來源\nQdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。"
+        },
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.5639624546814178,
+          "text": "## 持久化資料\nQdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。"
+        },
+        {
+          "chunk_id": "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "citation": "ingestion.md › PDF 匯入",
+          "score": 0.43699623248858727,
+          "text": "## PDF 匯入\nPyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。允許 Markdown、TXT 與 PDF，上傳單檔最多 10 MiB。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。\n[2] Qdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。\n[3] PyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。允許 Markdown、TXT 與 PDF，上傳單檔最多 10 MiB。\n\n問題：Qdrant points/scroll 可以找到 filename 和 chunk_id 嗎？\n\n回答：",
+      "raw_answer": "Filename 用於保存文件名，而 Chunk_id 用於保存 chunk_id，二者在 Qdrant 中的使用方式相同。",
+      "displayed_answer": "Filename 用於保存文件名，而 Chunk_id 用於保存 chunk_id，二者在 Qdrant 中的使用方式相同。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q06",
+      "question": "向量庫的容器關掉再打開，原本建立好的資料從哪裡恢復？",
+      "retrieved": [
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.6216978965059128
+        },
+        {
+          "chunk_id": "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "citation": "qdrant.md › Point 與來源",
+          "score": 0.5237331109546249
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.5011166787830407
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.6216978965059128,
+          "text": "## 持久化資料\nQdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。"
+        },
+        {
+          "chunk_id": "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "citation": "qdrant.md › Point 與來源",
+          "score": 0.5237331109546249,
+          "text": "## Point 與來源\nQdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。"
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.5011166787830407,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] Qdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。\n[2] Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。\n[3] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n問題：向量庫的容器關掉再打開，原本建立好的資料從哪裡恢復？\n\n回答：",
+      "raw_answer": "[1] 課程名稱: Qdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。\n\n[2] Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。\n\n[3] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n向量庫的容器關掉再打開時，原本建立好的資料會從部署切換到新主機時備份到資料 volume 中。因此，向量庫的容器關掉再打開時，原本建立好的資料會從部署切換到新主機時備份到資料 volume 中。",
+      "displayed_answer": "課程名稱: Qdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。\n\n Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。\n\n Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n向量庫的容器關掉再打開時，原本建立好的資料會從部署切換到新主機時備份到資料 volume 中。因此，向量庫的容器關掉再打開時，原本建立好的資料會從部署切換到新主機時備份到資料 volume 中。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "新舊的表示模型維度相同，有必要把原始文件轉換一遍嗎？",
+      "retrieved": [
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.6354089942872571
+        },
+        {
+          "chunk_id": "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "citation": "retrieval.md › 重排",
+          "score": 0.47876132492716833
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.45683835554988117
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.6354089942872571,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        },
+        {
+          "chunk_id": "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "citation": "retrieval.md › 重排",
+          "score": 0.47876132492716833,
+          "text": "## 重排\nCross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。"
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.45683835554988117,
+          "text": "## 批次向量化\nOLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n[2] Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。\n[3] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n\n問題：新舊的表示模型維度相同，有必要把原始文件轉換一遍嗎？\n\n回答：",
+      "raw_answer": "[1] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。  \n[2] Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。  \n[3] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。  \n\nAnswer: 不需要。",
+      "displayed_answer": "Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。\n OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n\nAnswer: 不需要。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "如何用 /api/embed 一次輸入多段文字？",
+      "retrieved": [
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.6604115821691028
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.5043076199282334
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.44989979865036644
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.6604115821691028,
+          "text": "## 批次向量化\nOLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。"
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.5043076199282334,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.44989979865036644,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n[2] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n[3] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n\n問題：如何用 /api/embed 一次輸入多段文字？\n\n回答：",
+      "raw_answer": "[1] OLLAMA_EMBEDDING_MODEL 選擇向量模型。\n[2] Embedding 模型決定向量空間。\n[3] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。",
+      "displayed_answer": "OLLAMA_EMBEDDING_MODEL 選擇向量模型。\n Embedding 模型決定向量空間。\n 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "掃描的手冊無法選取文字，要先做什麼再匯入？",
+      "retrieved": [
+        {
+          "chunk_id": "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "citation": "ingestion.md › PDF 匯入",
+          "score": 0.5969617112134175
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.404396004436389
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.3772240770978553
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "citation": "ingestion.md › PDF 匯入",
+          "score": 0.5969617112134175,
+          "text": "## PDF 匯入\nPyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。允許 Markdown、TXT 與 PDF，上傳單檔最多 10 MiB。"
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.404396004436389,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] PyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。允許 Markdown、TXT 與 PDF，上傳單檔最多 10 MiB。\n[2] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n問題：掃描的手冊無法選取文字，要先做什麼再匯入？\n\n回答：",
+      "raw_answer": "要掃描的手冊無法選取文字，先需要進行 OCR 編輯，再匯入。",
+      "displayed_answer": "要掃描的手冊無法選取文字，先需要進行 OCR 編輯，再匯入。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q10",
+      "question": "Chunk size 和 overlap 的預設字元數是多少？",
+      "retrieved": [
+        {
+          "chunk_id": "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "citation": "ingestion.md › 切塊與重疊",
+          "score": 0.6441314449143818
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.424106671394358
+        },
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.4220015314275242
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "citation": "ingestion.md › 切塊與重疊",
+          "score": 0.6441314449143818,
+          "text": "## 切塊與重疊\n先依章節或頁面分段，再用 600 字元視窗與 80 字元重疊切塊。加大 overlap 可以減少跨切點的上下文斷裂，但也會產生更多近似重複的結果。"
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.424106671394358,
+          "text": "## 批次向量化\nOLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。"
+        },
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.4220015314275242,
+          "text": "## HTTPX 逾時\n連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 先依章節或頁面分段，再用 600 字元視窗與 80 字元重疊切塊。加大 overlap 可以減少跨切點的上下文斷裂，但也會產生更多近似重複的結果。\n[2] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n[3] 連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。\n\n問題：Chunk size 和 overlap 的預設字元數是多少？\n\n回答：",
+      "raw_answer": "Chunk size 的預設字元數是 600 字元，而 overlap 的預設字元數是 80 字元。",
+      "displayed_answer": "Chunk size 的預設字元數是 600 字元，而 overlap 的預設字元數是 80 字元。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q11",
+      "question": "一個正確答案沒進入前段找到的清單，後面的模型能把它補回來嗎？",
+      "retrieved": [
+        {
+          "chunk_id": "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "citation": "retrieval.md › 重排",
+          "score": 0.527183057982687
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.519508120947625
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.4999843546170413
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "citation": "retrieval.md › 重排",
+          "score": 0.527183057982687,
+          "text": "## 重排\nCross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。"
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.519508120947625,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.4999843546170413,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。\n[2] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n[3] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n\n問題：一個正確答案沒進入前段找到的清單，後面的模型能把它補回來嗎？\n\n回答：",
+      "raw_answer": "[3] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。",
+      "displayed_answer": "聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。",
+      "model_citation_numbers": [
+        3
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "RRF 是如何利用 BM25 和 Dense 的排序？",
+      "retrieved": [
+        {
+          "chunk_id": "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "citation": "retrieval.md › 融合與候選",
+          "score": 0.7750261041197866
+        },
+        {
+          "chunk_id": "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "citation": "evaluation.md › 出現位置",
+          "score": 0.4960481774341945
+        },
+        {
+          "chunk_id": "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "citation": "retrieval.md › 重排",
+          "score": 0.4877053708569028
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "citation": "retrieval.md › 融合與候選",
+          "score": 0.7750261041197866,
+          "text": "## 融合與候選\nRRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。"
+        },
+        {
+          "chunk_id": "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "citation": "evaluation.md › 出現位置",
+          "score": 0.4960481774341945,
+          "text": "## 出現位置\nMRR 為每題第一筆相關結果的排名倒數再平均。第一個相關片段在第二名時倒數排名是 0.5，前三名都沒有命中時 MRR@3 的該題貢獻為 0。"
+        },
+        {
+          "chunk_id": "c2596207-c8c8-5256-baa1-25a63ae8d395",
+          "citation": "retrieval.md › 重排",
+          "score": 0.4877053708569028,
+          "text": "## 重排\nCross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] RRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。\n[2] MRR 為每題第一筆相關結果的排名倒數再平均。第一個相關片段在第二名時倒數排名是 0.5，前三名都沒有命中時 MRR@3 的該題貢獻為 0。\n[3] Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。沒有進入候選池的文件不會被重排模型評分。\n\n問題：RRF 是如何利用 BM25 和 Dense 的排序？\n\n回答：",
+      "raw_answer": "[1] RRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。\n\n[2] MRR 為每題第一筆相關結果的排名倒數再平均。第一個相關片段在第二名時倒數排名是 0.5，前三名都沒有命中時 MRR@3 的該題貢獻為 0。\n\n[3] Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。",
+      "displayed_answer": "RRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。\n\n MRR 為每題第一筆相關結果的排名倒數再平均。第一個相關片段在第二名時倒數排名是 0.5，前三名都沒有命中時 MRR@3 的該題貢獻為 0。\n\n Cross-Encoder 將使用者問題和每個候選片段成對輸入模型，再依相關性分數重排。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "Cannot connect to the Docker daemon，要怎麼檢查？",
+      "retrieved": [
+        {
+          "chunk_id": "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "citation": "containers.md › Docker 模式",
+          "score": 0.7899313188466947
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.5480559844260803
+        },
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.5442935036616234
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "a9edfb18-e28a-5d92-934d-42f73538cf17",
+          "citation": "containers.md › Docker 模式",
+          "score": 0.7899313188466947,
+          "text": "## Docker 模式\ndocker --version 只確認 CLI 已安裝。docker info 會連到 Docker daemon。若看到 Cannot connect to the Docker daemon，先打開 OrbStack 並核對 docker context。"
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.5480559844260803,
+          "text": "## 服務日誌\n\n執行 `docker compose logs --tail 100 api` 查看後端最近一百行日誌。\n如果要持續觀察新訊息，在命令後附加 `-f`。"
+        },
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.5442935036616234,
+          "text": "## 服務啟動\n\n在專案目錄執行 `docker compose up -d` 啟動服務。\n接著請求 `GET /health`。收到 HTTP 200 就代表 API 已就緒，可以接受請求。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] docker --version 只確認 CLI 已安裝。docker info 會連到 Docker daemon。若看到 Cannot connect to the Docker daemon，先打開 OrbStack 並核對 docker context。\n[2] 執行 docker compose logs --tail 100 api 查看後端最近一百行日誌。 如果要持續觀察新訊息，在命令後附加 -f。\n[3] 在專案目錄執行 docker compose up -d 啟動服務。 接著請求 GET /health。收到 HTTP 200 就代表 API 已就緒，可以接受請求。\n\n問題：Cannot connect to the Docker daemon，要怎麼檢查？\n\n回答：",
+      "raw_answer": "Cannot connect to the Docker daemon，首先需要确认 Docker 客户端已安裝。若未安裝，可先使用 OrbStack 进行初始化，了解 Docker 的上下文。",
+      "displayed_answer": "Cannot connect to the Docker daemon，首先需要確認 Docker 客戶端已安裝。若未安裝，可先使用 OrbStack 進行初始化，瞭解 Docker 的上下文。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q14",
+      "question": "本機後端的預設埠已有人在用，要怎麼另外開一份？",
+      "retrieved": [
+        {
+          "chunk_id": "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "citation": "containers.md › 本機埠佔用",
+          "score": 0.7020500969937675
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.42071089630526687
+        },
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.41475234499369174
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "citation": "containers.md › 本機埠佔用",
+          "score": 0.7020500969937675,
+          "text": "## 本機埠佔用\n若 Uvicorn 啟動時顯示 address already in use，用 lsof 查詢埠號 8000 的監聽程序。保留已在服務的程序並用 --port 8001 啟動第二個後端。"
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.42071089630526687,
+          "text": "## 服務日誌\n\n執行 `docker compose logs --tail 100 api` 查看後端最近一百行日誌。\n如果要持續觀察新訊息，在命令後附加 `-f`。"
+        },
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.41475234499369174,
+          "text": "## 服務啟動\n\n在專案目錄執行 `docker compose up -d` 啟動服務。\n接著請求 `GET /health`。收到 HTTP 200 就代表 API 已就緒，可以接受請求。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 若 Uvicorn 啟動時顯示 address already in use，用 lsof 查詢埠號 8000 的監聽程序。保留已在服務的程序並用 --port 8001 啟動第二個後端。\n[2] 執行 docker compose logs --tail 100 api 查看後端最近一百行日誌。 如果要持續觀察新訊息，在命令後附加 -f。\n[3] 在專案目錄執行 docker compose up -d 啟動服務。 接著請求 GET /health。收到 HTTP 200 就代表 API 已就緒，可以接受請求。\n\n問題：本機後端的預設埠已有人在用，要怎麼另外開一份？\n\n回答：",
+      "raw_answer": "要新增后端的埠號，可以先確認已有埠號是否存在，若已使用則需調整埠號名稱或改址。在本機後端的預設埠已有人在用的情況下，先使用docker ps -a命令確認已有埠號，然後使用sed命令修改埠號名稱或改址，再重新啟動docker compose並執行docker compose logs --tail 100命令監聽後端日誌。",
+      "displayed_answer": "要新增後端的埠號，可以先確認已有埠號是否存在，若已使用則需調整埠號名稱或改址。在本機後端的預設埠已有人在用的情況下，先使用docker ps -a命令確認已有埠號，然後使用sed命令修改埠號名稱或改址，再重新啟動docker compose並執行docker compose logs --tail 100命令監聽後端日誌。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q15",
+      "question": "MRR@3 第一筆相關結果排第二名時，這題貢獻多少？",
+      "retrieved": [
+        {
+          "chunk_id": "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "citation": "evaluation.md › 出現位置",
+          "score": 0.8181198601371023
+        },
+        {
+          "chunk_id": "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "citation": "retrieval.md › 融合與候選",
+          "score": 0.518175874201269
+        },
+        {
+          "chunk_id": "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "citation": "evaluation.md › 召回量",
+          "score": 0.4734936400959828
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "4ff58f82-c00a-561c-805d-8e58fc70339b",
+          "citation": "evaluation.md › 出現位置",
+          "score": 0.8181198601371023,
+          "text": "## 出現位置\nMRR 為每題第一筆相關結果的排名倒數再平均。第一個相關片段在第二名時倒數排名是 0.5，前三名都沒有命中時 MRR@3 的該題貢獻為 0。"
+        },
+        {
+          "chunk_id": "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "citation": "retrieval.md › 融合與候選",
+          "score": 0.518175874201269,
+          "text": "## 融合與候選\nRRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。"
+        },
+        {
+          "chunk_id": "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "citation": "evaluation.md › 召回量",
+          "score": 0.4734936400959828,
+          "text": "## 召回量\nHit Rate 只關心前 K 名有無命中。Recall 的分母是標註的相關文件數，同一相關文件的多個片段只算一份。多來源問題要檢查召回的覆蓋率。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] MRR 為每題第一筆相關結果的排名倒數再平均。第一個相關片段在第二名時倒數排名是 0.5，前三名都沒有命中時 MRR@3 的該題貢獻為 0。\n[2] RRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。\n[3] Hit Rate 只關心前 K 名有無命中。Recall 的分母是標註的相關文件數，同一相關文件的多個片段只算一份。多來源問題要檢查召回的覆蓋率。\n\n問題：MRR@3 第一筆相關結果排第二名時，這題貢獻多少？\n\n回答：",
+      "raw_answer": "[MRR@3] 第一筆相關結果排第二名時，MRR@3 的該題貢獻為 0。",
+      "displayed_answer": "[MRR@3] 第一筆相關結果排第二名時，MRR@3 的該題貢獻為 0。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q16",
+      "question": "一題需要兩份資料，同一篇的兩段有算涵蓋兩份嗎？",
+      "retrieved": [
+        {
+          "chunk_id": "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "citation": "ingestion.md › 切塊與重疊",
+          "score": 0.5376710773318131
+        },
+        {
+          "chunk_id": "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "citation": "evaluation.md › 召回量",
+          "score": 0.5100557501275884
+        },
+        {
+          "chunk_id": "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "citation": "retrieval.md › 融合與候選",
+          "score": 0.4703297707998837
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "703401c7-2d02-5703-a4af-5e58b7783ab1",
+          "citation": "ingestion.md › 切塊與重疊",
+          "score": 0.5376710773318131,
+          "text": "## 切塊與重疊\n先依章節或頁面分段，再用 600 字元視窗與 80 字元重疊切塊。加大 overlap 可以減少跨切點的上下文斷裂，但也會產生更多近似重複的結果。"
+        },
+        {
+          "chunk_id": "e39f44a1-2ae8-50b8-a629-bd36cda990a7",
+          "citation": "evaluation.md › 召回量",
+          "score": 0.5100557501275884,
+          "text": "## 召回量\nHit Rate 只關心前 K 名有無命中。Recall 的分母是標註的相關文件數，同一相關文件的多個片段只算一份。多來源問題要檢查召回的覆蓋率。"
+        },
+        {
+          "chunk_id": "be141f3f-b3ef-5d89-9501-55a038ea8421",
+          "citation": "retrieval.md › 融合與候選",
+          "score": 0.4703297707998837,
+          "text": "## 融合與候選\nRRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 先依章節或頁面分段，再用 600 字元視窗與 80 字元重疊切塊。加大 overlap 可以減少跨切點的上下文斷裂，但也會產生更多近似重複的結果。\n[2] Hit Rate 只關心前 K 名有無命中。Recall 的分母是標註的相關文件數，同一相關文件的多個片段只算一份。多來源問題要檢查召回的覆蓋率。\n[3] RRF 根據 Dense Search 與 BM25 的名次累加，讓兩路候選進入共同排名。融合後的候選上限決定下游重排能看見哪些段落。\n\n問題：一題需要兩份資料，同一篇的兩段有算涵蓋兩份嗎？\n\n回答：",
+      "raw_answer": "[1] 1\n[2] 1\n[3] 1",
+      "displayed_answer": "1\n 1\n 1",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "部署後 GET /health 應該回什麼狀態才算就緒？",
+      "retrieved": [
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.6571614435847772
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.49517682240349037
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.4845923822772925
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.6571614435847772,
+          "text": "## 服務啟動\n\n在專案目錄執行 `docker compose up -d` 啟動服務。\n接著請求 `GET /health`。收到 HTTP 200 就代表 API 已就緒，可以接受請求。"
+        },
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.49517682240349037,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.4845923822772925,
+          "text": "## 服務日誌\n\n執行 `docker compose logs --tail 100 api` 查看後端最近一百行日誌。\n如果要持續觀察新訊息，在命令後附加 `-f`。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 在專案目錄執行 docker compose up -d 啟動服務。 接著請求 GET /health。收到 HTTP 200 就代表 API 已就緒，可以接受請求。\n[2] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n[3] 執行 docker compose logs --tail 100 api 查看後端最近一百行日誌。 如果要持續觀察新訊息，在命令後附加 -f。\n\n問題：部署後 GET /health 應該回什麼狀態才算就緒？\n\n回答：",
+      "raw_answer": "200",
+      "displayed_answer": "200",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q18",
+      "question": "怎麼讓終端機一直顯示後端新增的日誌？",
+      "retrieved": [
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.5931444890314753
+        },
+        {
+          "chunk_id": "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "citation": "containers.md › 本機埠佔用",
+          "score": 0.42021023942866853
+        },
+        {
+          "chunk_id": "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "citation": "backups.txt",
+          "score": 0.3828606672949563
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.5931444890314753,
+          "text": "## 服務日誌\n\n執行 `docker compose logs --tail 100 api` 查看後端最近一百行日誌。\n如果要持續觀察新訊息，在命令後附加 `-f`。"
+        },
+        {
+          "chunk_id": "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "citation": "containers.md › 本機埠佔用",
+          "score": 0.42021023942866853,
+          "text": "## 本機埠佔用\n若 Uvicorn 啟動時顯示 address already in use，用 lsof 查詢埠號 8000 的監聽程序。保留已在服務的程序並用 --port 8001 啟動第二個後端。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 執行 docker compose logs --tail 100 api 查看後端最近一百行日誌。 如果要持續觀察新訊息，在命令後附加 -f。\n[2] 若 Uvicorn 啟動時顯示 address already in use，用 lsof 查詢埠號 8000 的監聽程序。保留已在服務的程序並用 --port 8001 啟動第二個後端。\n\n問題：怎麼讓終端機一直顯示後端新增的日誌？\n\n回答：",
+      "raw_answer": "[1] 執行 docker compose logs --tail 100 api 查看後端最近一百行日誌。  \n[2] 若 Uvicorn 啟動時顯示 address already in use，用 lsof 查詢埠號 8000 的監聽程序。保留已在服務的程序並用 --port 8001 啀第二個後端。",
+      "displayed_answer": "執行 docker compose logs --tail 100 api 查看後端最近一百行日誌。\n 若 Uvicorn 啟動時顯示 address already in use，用 lsof 查詢埠號 8000 的監聽程序。保留已在服務的程序並用 --port 8001 啀第二個後端。",
+      "model_citation_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "資料庫每天幾點留下可還原的版本，多久會清理？",
+      "retrieved": [
+        {
+          "chunk_id": "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "citation": "backups.txt",
+          "score": 0.7003067543309358
+        },
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.4553704517527955
+        },
+        {
+          "chunk_id": "e0fec256-6d9f-5210-a78d-48c54f6d1b95",
+          "citation": "deployment.md › 服務日誌",
+          "score": 0.3892843977699908
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "citation": "backups.txt",
+          "score": 0.7003067543309358,
+          "text": "備份資料庫\n\n每天凌晨兩點建立一份資料庫快照。備份保留最近七天。\n每週把備份還原到測試環境，以確認備份檔案可以使用。"
+        },
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.4553704517527955,
+          "text": "## 持久化資料\nQdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 備份資料庫 每天凌晨兩點建立一份資料庫快照。備份保留最近七天。 每週把備份還原到測試環境，以確認備份檔案可以使用。\n[2] Qdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。\n\n問題：資料庫每天幾點留下可還原的版本，多久會清理？\n\n回答：",
+      "raw_answer": "[2] 7:00 - 8:00\n\n[1] 2:00 - 3:00",
+      "displayed_answer": "7:00 - 8:00\n\n 2:00 - 3:00",
+      "model_citation_numbers": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "我在辦公室外，登入私人網路的工具要經過哪些驗證？",
+      "retrieved": [
+        {
+          "chunk_id": "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "citation": "network.md › VPN 連線",
+          "score": 0.6810807028823773
+        },
+        {
+          "chunk_id": "3531f129-7c4e-500b-b752-37cd3ee06d74",
+          "citation": "containers.md › 本機埠佔用",
+          "score": 0.3173722302854361
+        },
+        {
+          "chunk_id": "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "citation": "backups.txt",
+          "score": 0.31581009365713464
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "22cec617-2ec0-5502-9344-eccfb0046a87",
+          "citation": "network.md › VPN 連線",
+          "score": 0.6810807028823773,
+          "text": "## VPN 連線\n\n員工在辦公室外連線時，先開啟 VPN，輸入公司帳號，並完成雙因素驗證。\n登入後才能透過私人網路存取內部工具。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 員工在辦公室外連線時，先開啟 VPN，輸入公司帳號，並完成雙因素驗證。 登入後才能透過私人網路存取內部工具。\n\n問題：我在辦公室外，登入私人網路的工具要經過哪些驗證？\n\n回答：",
+      "raw_answer": "1. 員工在辦公室外連線時，先開啟VPN，輸入公司帳號，並完成双因素驗證。\n2. 登入後才能透過私人網路存取內部工具。",
+      "displayed_answer": "1. 員工在辦公室外連線時，先開啟VPN，輸入公司帳號，並完成雙因素驗證。\n2. 登入後才能透過私人網路存取內部工具。",
+      "model_citation_numbers": []
+    },
+    {
+      "id": "q21",
+      "question": "如何確認 API 已上線，以及資料庫備份確實能還原？",
+      "retrieved": [
+        {
+          "chunk_id": "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "citation": "backups.txt",
+          "score": 0.6352168157279952
+        },
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.5479190928950911
+        },
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.5433774499237491
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "72c5e4dd-2d36-5ea8-82f8-2b409c63dadb",
+          "citation": "backups.txt",
+          "score": 0.6352168157279952,
+          "text": "備份資料庫\n\n每天凌晨兩點建立一份資料庫快照。備份保留最近七天。\n每週把備份還原到測試環境，以確認備份檔案可以使用。"
+        },
+        {
+          "chunk_id": "9e0b00b0-f171-5938-b46b-a80ebf196023",
+          "citation": "deployment.md › 服務啟動",
+          "score": 0.5479190928950911,
+          "text": "## 服務啟動\n\n在專案目錄執行 `docker compose up -d` 啟動服務。\n接著請求 `GET /health`。收到 HTTP 200 就代表 API 已就緒，可以接受請求。"
+        },
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.5433774499237491,
+          "text": "## API 錯誤映射\nProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 備份資料庫 每天凌晨兩點建立一份資料庫快照。備份保留最近七天。 每週把備份還原到測試環境，以確認備份檔案可以使用。\n[2] 在專案目錄執行 docker compose up -d 啟動服務。 接著請求 GET /health。收到 HTTP 200 就代表 API 已就緒，可以接受請求。\n[3] ProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。\n\n問題：如何確認 API 已上線，以及資料庫備份確實能還原？\n\n回答：",
+      "raw_answer": "[1] 由每日凌晨兩點建立資料庫快照，每日更新，以確保數據完整。\n[2] 在專案目錄執行 `docker compose up -d` 启動服務，當收到 HTTP 200 成功時，表示 API 上線成功。\n[3] 製作者提供的錯誤信息指示當上游請求未能解析時，返回 502 突出，提供可預期的錯誤格式。",
+      "displayed_answer": "由每日凌晨兩點建立資料庫快照，每日更新，以確保數據完整。\n 在專案目錄執行 `docker compose up -d` 啟動服務，當收到 HTTP 200 成功時，表示 API 上線成功。\n 製作者提供的錯誤信息指示當上游請求未能解析時，返回 502 突出，提供可預期的錯誤格式。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "我要切換 Embedding 模型並在重啟容器後保留新索引，該注意什麼？",
+      "retrieved": [
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.6974632985262523
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.5787312424472757
+        },
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.5468299422676399
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.6974632985262523,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        },
+        {
+          "chunk_id": "b8765ff2-4750-50c7-abf3-f0465067ee43",
+          "citation": "embedding.md › 批次向量化",
+          "score": 0.5787312424472757,
+          "text": "## 批次向量化\nOLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。"
+        },
+        {
+          "chunk_id": "119d6d44-9d37-5c3b-a7f9-6fbd2e976e16",
+          "citation": "qdrant.md › 持久化資料",
+          "score": 0.5468299422676399,
+          "text": "## 持久化資料\nQdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n[2] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。\n[3] Qdrant 容器把資料寫到 Compose 的具名 volume。只重啟容器時，既有索引可從同一個 volume 讀回。部署切換到新主機時應先備份資料 volume。\n\n問題：我要切換 Embedding 模型並在重啟容器後保留新索引，該注意什麼？\n\n回答：",
+      "raw_answer": "[2] OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。[/2]",
+      "displayed_answer": "OLLAMA_EMBEDDING_MODEL 選擇向量模型。透過 POST /api/embed 可以一次傳入多段文字，依序取得每段的向量。此設定和聊天模型各自獨立。[/2]",
+      "model_citation_numbers": [
+        2
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "聊天 API 回 503 時如何區分模型沒裝和讀取逾時？",
+      "retrieved": [
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.7193572298680713
+        },
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.6240868589774897
+        },
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.5899156260146978
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "689cc770-cbc3-5c02-833f-5ae48988d9a8",
+          "citation": "models.md › 模型缺失",
+          "score": 0.7193572298680713,
+          "text": "## 模型缺失\n聊天 API 回傳 503 並顯示 model is unavailable 時，先用 `ollama ls` 確認指定模型是否已下載。比對 `.env` 的 `OLLAMA_MODEL` 與模型標籤，缺少時執行 `ollama pull`。"
+        },
+        {
+          "chunk_id": "7e316ca3-4815-5a8c-8ced-8fd88a56b173",
+          "citation": "http.md › API 錯誤映射",
+          "score": 0.6240868589774897,
+          "text": "## API 錯誤映射\nProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。"
+        },
+        {
+          "chunk_id": "067e6ce9-d3a1-579d-9822-ab8a0579e880",
+          "citation": "http.md › HTTPX 逾時",
+          "score": 0.5899156260146978,
+          "text": "## HTTPX 逾時\n連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] 聊天 API 回傳 503 並顯示 model is unavailable 時，先用 ollama ls 確認指定模型是否已下載。比對 .env 的 OLLAMA_MODEL 與模型標籤，缺少時執行 ollama pull。\n[2] ProviderTimeout 轉成 HTTP 504，代表等待上游逾時。ProviderUnavailable 轉成 503。上游回應無法解析時回傳 502，會提供可預期的錯誤格式。\n[3] 連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。\n\n問題：聊天 API 回 503 時如何區分模型沒裝和讀取逾時？\n\n回答：",
+      "raw_answer": "[1] 則頭先用 ollama ls 確認指定模型是否已下載。\n\n[2] ProviderTimeout 轉成 HTTP 504，代表等待上游逾時。\n\n[3] 連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。",
+      "displayed_answer": "則頭先用 ollama ls 確認指定模型是否已下載。\n\n ProviderTimeout 轉成 HTTP 504，代表等待上游逾時。\n\n 連線逾時限制建立網路連線的等待時間，讀取逾時限制等待上游資料的時間。模型可能已經開始生成，讀取逾時後立刻重試可能讓服務執行兩次推論。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "從掃描 PDF 取得原文後，怎麼保留並檢查向量搜尋結果的來源頁碼？",
+      "retrieved": [
+        {
+          "chunk_id": "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "citation": "ingestion.md › PDF 匯入",
+          "score": 0.6899841835220191
+        },
+        {
+          "chunk_id": "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "citation": "qdrant.md › Point 與來源",
+          "score": 0.5372018153025975
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.45082596164854866
+        }
+      ],
+      "provided": [
+        {
+          "chunk_id": "77106f4c-5411-5acf-aa1e-1aa66cb23da0",
+          "citation": "ingestion.md › PDF 匯入",
+          "score": 0.6899841835220191,
+          "text": "## PDF 匯入\nPyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。允許 Markdown、TXT 與 PDF，上傳單檔最多 10 MiB。"
+        },
+        {
+          "chunk_id": "64145a60-1ea5-5648-a4a3-8f5535453c3d",
+          "citation": "qdrant.md › Point 與來源",
+          "score": 0.5372018153025975,
+          "text": "## Point 與來源\nQdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。"
+        },
+        {
+          "chunk_id": "80417536-cdac-5f26-81dd-f5b8fbf8537d",
+          "citation": "embedding.md › 更換向量模型",
+          "score": 0.45082596164854866,
+          "text": "## 更換向量模型\nEmbedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。"
+        }
+      ],
+      "prompt": "Use the excerpts to answer the question. Mention only facts that directly answer it. Write a brief Traditional Chinese answer and its source number at the end.\n\nExcerpts:\n[1] PyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。允許 Markdown、TXT 與 PDF，上傳單檔最多 10 MiB。\n[2] Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。用 points/scroll 或 Dashboard 可以巡覽資料。\n[3] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n問題：從掃描 PDF 取得原文後，怎麼保留並檢查向量搜尋結果的來源頁碼？\n\n回答：",
+      "raw_answer": "[1] Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。\n\n[2] PyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。\n\n[3] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n答案：[1] Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。[2] PyMuPDF 逐頁取出文字層並保留原始頁碼。[3] Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。",
+      "displayed_answer": "Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。\n\n PyMuPDF 逐頁取出文字層並保留原始頁碼。沒有文字層的掃描 PDF 需先經 OCR。\n\n Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。\n\n答案： Qdrant point 儲存向量和 payload。向量用於相似度排序，payload 保存 filename、page、section、chunk_id 與原文。 PyMuPDF 逐頁取出文字層並保留原始頁碼。 Embedding 模型決定向量空間。文件和查詢要用同一模型，即使兩個模型輸出相同維度，仍須為新模型建立新 collection，並重新匯入文件。",
+      "model_citation_numbers": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

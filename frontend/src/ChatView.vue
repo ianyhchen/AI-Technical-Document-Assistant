@@ -43,8 +43,8 @@ async function submitQuestion() {
     }
 
     chatState.value = 'generating'
-    const { answer } = await generateAnswer(question, sources)
-    const { text, citedSources } = await presentAnswer(answer, sources)
+    const { answer, citation_numbers } = await generateAnswer(question, sources)
+    const { text, citedSources } = await presentAnswer(answer, sources, citation_numbers)
     result.value = { question, answer: text, citedSources, sources }
     chatState.value = 'success'
   } catch (error) {

@@ -1,12 +1,40 @@
 from math import isfinite
+from typing import Annotated
 
 import httpx
-from pydantic import TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter
 
-from backend.provider import ProviderResponseError, ProviderTimeout, ProviderUnavailable
+from backend.provider import (
+    DocumentAnswer,
+    ProviderResponseError,
+    ProviderTimeout,
+    ProviderUnavailable,
+)
 
 DEFAULT_EMBEDDING_MODEL = "qwen3-embedding:0.6b"
+DEFAULT_DOCUMENT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 EMBEDDINGS = TypeAdapter(list[list[float]])
+NonemptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+DOCUMENT_INSTRUCTIONS = (
+    "你是技術文件問答助手，使用台灣繁體中文。依據參考片段，直接回答問題中的每個部分。"
+    "對每個部分寫一個精簡要點，保留來源中精確的命令、數值、否定與條件。只包含與問題直接相關的資訊。"
+    "先列支撐該要點的片段編號，再寫正文。資料中已有答案就直接回答，允許同義改寫。"
+    "只有每一段都與問題無關時才回傳空陣列。輸出 JSON points。"
+)
+
+
+class AnswerPoint(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    source_numbers: Annotated[list[Annotated[int, Field(ge=1)]], Field(min_length=1)]
+    text: NonemptyText
+
+
+class GroundedDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    points: list[AnswerPoint]
 
 
 async def _post(
@@ -53,6 +81,51 @@ class OllamaProvider:
         if not isinstance(answer, str) or not answer.strip():
             raise ProviderResponseError("Ollama returned an invalid chat response.")
         return answer
+
+
+class OllamaDocumentProvider:
+    def __init__(self, client: httpx.AsyncClient, model: str) -> None:
+        self.client = client
+        self.model = model
+
+    async def answer(self, question: str, excerpts: list[str]) -> DocumentAnswer:
+        schema = GroundedDraft.model_json_schema()
+        schema["$defs"]["AnswerPoint"]["properties"]["source_numbers"]["items"]["enum"] = list(
+            range(1, len(excerpts) + 1)
+        )
+        evidence = "\n\n".join(
+            f"片段 {index}：\n{text}" for index, text in enumerate(excerpts, start=1)
+        )
+        response = await _post(
+            self.client,
+            "/api/chat",
+            {
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": DOCUMENT_INSTRUCTIONS},
+                    {
+                        "role": "user",
+                        "content": f"參考片段：\n{evidence}\n\n問題：{question}",
+                    },
+                ],
+                "format": schema,
+                "stream": False,
+                "options": {"temperature": 0, "seed": 42, "num_predict": 512, "num_ctx": 4096},
+            },
+            "The configured Ollama document model is unavailable.",
+        )
+        try:
+            draft = GroundedDraft.model_validate_json(response.json()["message"]["content"])
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ProviderResponseError("Ollama returned an invalid document answer.") from exc
+
+        paragraphs = [point.text for point in draft.points]
+        cited = dict.fromkeys(number for point in draft.points for number in point.source_numbers)
+        if any(number > len(excerpts) for number in cited):
+            raise ProviderResponseError("Ollama cited an excerpt that was not provided.")
+        if not paragraphs:
+            paragraphs.append("目前提供的資料不足以回答這個問題。")
+        return DocumentAnswer(answer="\n\n".join(paragraphs), citation_numbers=list(cited))
 
 
 class OllamaEmbedder:

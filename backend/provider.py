@@ -1,8 +1,19 @@
 from typing import Protocol
 
+from pydantic import BaseModel
+
 
 class LLMProvider(Protocol):
     async def chat(self, message: str) -> str: ...
+
+
+class DocumentAnswer(BaseModel):
+    answer: str
+    citation_numbers: list[int]
+
+
+class DocumentAnswerProvider(Protocol):
+    async def answer(self, question: str, excerpts: list[str]) -> DocumentAnswer: ...
 
 
 class EmbeddingProvider(Protocol):
