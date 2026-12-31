@@ -134,7 +134,7 @@ npm ci
 npm run dev
 ```
 
-開啟 [本機前端](http://localhost:5173)。Chat 可匯入文件並顯示帶來源的回答，Evaluation 讀取 `GET /evaluation` 的 Phase 3 紀錄，Benchmark 顯示量測空狀態。建置與預覽方式見 [前端 README](frontend/README.md)。
+開啟 [本機前端](http://localhost:5173)。Chat 可匯入文件並顯示帶來源的回答，Evaluation 讀取 `GET /evaluation` 的 Phase 3 紀錄，Benchmark 透過 `GET /benchmark` 顯示 Phase 6 結果。建置與預覽方式見 [前端 README](frontend/README.md)。
 
 ## 測試 Agent
 
@@ -160,6 +160,24 @@ jq '{status, steps, answer, observations: [.observations[] | {step, tool, status
 - `answer` 是最終回答，`observations` 是工具結果或錯誤。每次 Agent 執行共 60 秒、最多 4 步。第一個工具提案共用該次模型呼叫的一步，同一輪的後續提案各扣一步並依序執行，最終回答也計一步。
 - 本例的 `steps: 3` 對應搜尋文件、分析日誌與最終回答。最後一步的文字出現在 `answer`，前兩步的工具資料則出現在 `observations`。
 - `completed` 表示模型已回覆。`max_steps` 以 HTTP `200` 回傳已取得的觀察值，`timeout` 以 HTTP `504` 回傳。這兩種停止情況的 `answer` 都是 `null`。未知工具、無效參數、日誌缺失與工具執行失敗會留下觀察值，模型可在剩餘預算內調整。
+
+## 重跑推論基準
+
+使用專用的本機 Ollama 連接埠。先確認基準模型已下載，再在第一個終端啟動隔離服務。
+
+```sh
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+OLLAMA_HOST=127.0.0.1:11436 OLLAMA_NUM_PARALLEL=8 OLLAMA_MAX_LOADED_MODELS=1 \
+  OLLAMA_FLASH_ATTENTION=true OLLAMA_KV_CACHE_TYPE=f16 ollama serve
+```
+
+在第二個終端從專案根目錄執行。測試會卸載及重新載入隔離服務中的指定模型。
+
+```sh
+uv run --locked python -m benchmarks.inference --output /tmp/phase6-ollama-rerun.json
+```
+
+快速驗證可加上 `--input-lengths 256 --concurrencies 1 4 --repetitions 1`。完整基準每個條件測三批，逐批保存原始計數和記憶體樣本。前端讀取專案中已保存的基準報告。 [結果及閱讀方式](benchmarks/phase6-report.md)
 
 ## 執行測試
 

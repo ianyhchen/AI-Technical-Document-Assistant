@@ -12,7 +12,7 @@
 - [x] Retrieval Evaluation
 - [x] Agent Loop and Tool Calling（概念確認與實作）
 - [ ] OCR and Structured Extraction（已實作 HTTP 日誌結構化擷取範例）
-- [ ] Inference Benchmarking
+- [x] Inference Benchmarking（概念確認）
 - [x] Vue API Integration（實作與 Streaming 概念）
 
 ## Completed Topics
@@ -116,6 +116,15 @@
 - **提供的來源與模型引用各能證明什麼**。「本次提供給模型的來源」列出實際傳給模型的片段。回答末尾的引用是模型為正文給出的來源指向，Phase 4 後端確認編號對應本次片段。語意是否有根據仍要對照原文，例如原文寫 `600` 而答成 `60` 時，引用編號仍可能有效。
 - **怎麼看 Agent 步數**。同一輪的第二個提案再扣 1 步，所有步驟共用整次 60 秒期限。最終回答也扣 1 步。本機混合任務的 `steps: 3` 包含兩次工具執行與一次最終回答。兩筆 `observations` 分別列出 `search_documents` 和 `analyze_log`，各自的 `status: "ok"` 和 `data` 可確認工具確實執行並回傳結果。 [curl 與 jq 試跑](../README.md#測試-agent)
 - **工具失敗後模型會看到什麼**。後端把工具名稱、狀態與簡短說明寫入 `role: "tool"` 訊息。執行失敗是 `tool_error`，參數驗證未過是 `invalid_arguments`。有剩餘預算時，模型可以修正參數、換工具，或用已取得的證據回答並交代限制。到達步數或時間上限時，API 回傳停止狀態與已取得的觀察值。
+
+### Phase 6 — Inference Benchmark
+
+- **Attention 與 KV Cache**。每層用目前 token 的 Query 比對 Key，再按權重混合 Value。Prefill 處理輸入並建立各層的 KV Cache。Decode 每次仍會讀取舊的 K/V，並重用已算好的向量。上下文和同時保留的序列越多，Cache 的配置需求通常越大。
+- **延遲與吞吐量**。TTFT 是第一段正文出現前的等待，TPOT 是首段之後分攤到每個輸出 token 的時間。ITL 關心相鄰 token 的間隔。Ollama 的串流事件可能含多個 token，實作把事件間隔另存。使用者在知識關卡確認，整組 Tokens/s 上升代表系統處理得更多，p95 TTFT 上升代表較慢的一端要等更久。
+- **冷暖與記憶體**。用 `/api/ps` 驗證 cold 批次前模型未駐留、warm 前模型已駐留。多個 cold 請求可以共享一次載入。Ollama 報告的 GPU 配置量與 `vm_stat` 的整機記憶體頁面各有自己的範圍，需分開讀。
+- **看懂測量範圍**。先固定 cold 或 warm、輸入長度與同一個模型，再比較並行。成功樣本的延遲要和整組錯誤率一起讀。這份基準也保留了失敗請求和等待時間。 [Phase 6 推論報告](../benchmarks/phase6-report.md)
+- **用實測解讀取捨**。256-token 暖請求從並行 1 到 8，整組輸出由 41.2 升至 152.5 tokens/s，p95 TTFT 從 0.22 升至 2.25 秒。4096-token 暖請求則從並行 2 的 18.0 tokens/s 降到並行 8 的 16.1 tokens/s，且後者有 5/24 筆失敗。當輸入較長時，要一起看等待、成功數及整批吞吐量。
+- **Runtime 的角色**。Ollama 跑了 Qwen3 4B 完整矩陣。vLLM-Metal 將 vLLM 的服務與排程接到 Apple Silicon 的 MLX GPU 運算，MLX LM 則能直接載入模型生成。後兩套都用 Qwen3 0.6B 實際完成短推論驗證。 [Runtime 版本與測試](../benchmarks/phase6-report.md#runtime-驗證)
 
 ## Questions to Review
 

@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import BenchmarkView from './BenchmarkView.vue'
 import ChatView from './ChatView.vue'
 import EvaluationView from './EvaluationView.vue'
 
@@ -28,11 +29,6 @@ const views = ['Chat', 'Evaluation', 'Benchmark']
   <main class="shell">
     <ChatView v-show="activeView === 'Chat'" />
     <EvaluationView v-if="activeView === 'Evaluation'" />
-    <section v-else-if="activeView === 'Benchmark'">
-      <h1>推論基準</h1>
-      <div class="panel">
-        <p class="empty">尚無推論量測結果。Phase 6 完成後會在這裡顯示。</p>
-      </div>
-    </section>
+    <BenchmarkView v-else-if="activeView === 'Benchmark'" />
   </main>
 </template>

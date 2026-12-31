@@ -1,3 +1,4 @@
+import json
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -40,6 +41,7 @@ from backend.retrieval import (
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 EVALUATION_REPORT = Path(__file__).resolve().parents[1] / "benchmarks" / "phase3-results.json"
+BENCHMARK_REPORT = EVALUATION_REPORT.with_name("phase6-ollama-results.json")
 
 
 @asynccontextmanager
@@ -161,6 +163,15 @@ def evaluation() -> FileResponse:
     if not EVALUATION_REPORT.is_file():
         raise HTTPException(status_code=404, detail="The evaluation report is not available.")
     return FileResponse(EVALUATION_REPORT, media_type="application/json")
+
+
+@app.get("/benchmark")
+def benchmark() -> dict:
+    try:
+        report = json.loads(BENCHMARK_REPORT.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="The inference benchmark report is not available.") from exc
+    return {key: report[key] for key in ("complete", "settings", "summary")}
 
 
 @app.post("/chat")

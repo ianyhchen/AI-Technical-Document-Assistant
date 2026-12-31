@@ -15,7 +15,7 @@ npm run dev
 
 - **Chat**。上傳 Markdown、TXT 或含文字的 PDF。提問時先用 `/search` 取得最多三個片段，再將篩選後的原文送給 `/document-answer`。介面以繁體顯示答案，並將有效來源編號列在末尾。
 - **Evaluation**。讀取保存的 Phase 3 報告，切換 K 以查看四種策略的 Hit Rate、Recall、MRR。
-- **Benchmark**。顯示推論量測的空狀態，結果由 Phase 6 提供。
+- **Benchmark**。讀取已保存的 Phase 6 Ollama 基準。切換輸入長度可對照冷暖請求的延遲、吞吐量、錯誤率和 GPU 配置。 [結果及閱讀方式](../benchmarks/phase6-report.md)
 
 建置並在本機預覽：
 

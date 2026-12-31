@@ -57,3 +57,7 @@ export function generateAnswer(question, sources) {
 export function loadEvaluation() {
   return request('/evaluation')
 }
+
+export function loadBenchmark() {
+  return request('/benchmark')
+}

@@ -68,6 +68,20 @@ async def test_evaluation_reports_a_missing_file(
     assert (await client.get("/evaluation")).status_code == 404
 
 
+async def test_benchmark_serves_summary_without_raw_requests(
+    api: tuple[httpx.AsyncClient, FakeProvider], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client, provider = api
+    report = tmp_path / "benchmark.json"
+    monkeypatch.setattr("backend.main.BENCHMARK_REPORT", report)
+    assert (await client.get("/benchmark")).status_code == 404
+    report.write_text('{"complete":true,"settings":{},"summary":[],"waves":[{"raw":"request"}]}')
+    response = await client.get("/benchmark")
+    assert response.status_code == 200
+    assert response.json() == {"complete": True, "settings": {}, "summary": []}
+    assert provider.messages == []
+
+
 async def test_chat_returns_provider_answer(api: tuple[httpx.AsyncClient, FakeProvider]) -> None:
     client, provider = api
     response = await client.post("/chat", json={"message": " Hello "})

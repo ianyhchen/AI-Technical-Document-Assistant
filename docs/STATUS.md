@@ -2,7 +2,38 @@
 
 ## Current Phase
 
-Phase 5 — Simple Agent 與結構化日誌擷取已完成。目前停在 Phase 5。
+Phase 6 — Inference Benchmark 已完成。目前停在 Phase 6。
+
+## Phase 6 — Inference Benchmark
+
+### Completed
+
+- 用 Python 與 HTTPX 串流重跑同一個模型，量測 256、1024、4096 個輸入 tokens，並行 1、2、4、8 及冷暖各三批。逐批保存實際 token 數、TTFT、TPOT、文字事件間隔、吞吐量、錯誤率與記憶體。
+- Benchmark 頁面讀取 `GET /benchmark` 的已保存摘要，可切換輸入長度並比較冷暖與並行。提供 loading、empty 和 error 狀態。
+
+### Modified Files
+
+| 檔案 | 用途 |
+| --- | --- |
+| `benchmarks/inference.py`、`benchmarks/phase6-ollama-results.json`、`benchmarks/phase6-report.md` | 量測、原始資料與閱讀指南 |
+| `backend/main.py`、`frontend/src/` | 基準摘要 API 和 Benchmark 頁籤 |
+| `tests/test_inference.py`、`tests/test_api.py` | 串流計時、失敗樣本、整批吞吐量及報告路由 |
+| `README.md`、`frontend/README.md`、`docs/LEARNING_LOG.md` | 重跑方式與學習紀錄 |
+
+### Commands and Verification
+
+| 指令或檢查 | 結果 |
+| --- | --- |
+| 在 `127.0.0.1:11436` 啟動隔離 Ollama，執行 `.venv/bin/python -m benchmarks.inference --output benchmarks/phase6-ollama-results.json` | Ollama 0.40.26、Qwen3 4B Instruct 2507 Q4_K_M，Apple M5 32 GB。共 24 個條件、72 批、270 筆請求。255 筆成功且都達到 128 個輸出 tokens。15 筆失敗都在 4096-token 組，重送其中一筆確認觸發重複 token 保護。失敗樣本與耗時均保留。 [完整結果](../benchmarks/phase6-report.md) |
+| `.venv/bin/python -m pytest -q` | 73 項通過，另有 5 則既有 PyMuPDF SWIG 匯入棄用警告。 |
+| `npm --prefix frontend run build` 與 Chrome 驗證 | 建置通過，仍有 OpenCC 字典大小提示。用獨立 FastAPI 與 Vite preview 確認 3 個輸入長度的實測列，以及 loading、empty 和 error。 |
+| 官方 Homebrew 套件安裝、`vllm serve`、私有環境的 `mlx_lm.generate` | vLLM-Metal 0.36.0.post1 約 6 分鐘完成安裝與短測，日誌確認 MLX 在 GPU 上運算，生成端點回傳 HTTP `200` 與 8 個 tokens。同套件的 MLX LM 也用快取模型離線生成 8 個 tokens。 [Runtime 驗證](../benchmarks/phase6-report.md#runtime-驗證) |
+
+### Decisions, Limitations, and Next Phase
+
+- 固定服務的 8 個並行槽與每槽 4608 個 context tokens。Ollama GPU 配置峰值為 7.61–7.69 GiB。另取樣 `vm_stat`，觀察 1986 筆整機記憶體記錄。
+- 延遲用成功樣本計算，吞吐量把失敗請求占用的批次時間算進去。長輸入結果受此合成 prompt 的生成行為影響。每格 3–24 筆，p95 用於比較趨勢。
+- Phase 7 是整合與文件。
 
 ## Phase 5 — Simple Agent 與結構化日誌擷取
 
@@ -291,4 +322,4 @@ Phase 0 沒有應用程式程式碼，驗證以文件、設定與目錄檢查為
 
 ## Last Updated
 
-2026-12-29
+2027-01-01
